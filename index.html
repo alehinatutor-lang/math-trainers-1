@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математика. 4 класс — тренажёр по учебнику Л. Г. Петерсон</title>
+<style>
+:root{
+  --ink:#1E2A45; --muted:#65728C; --line:#E1E9F4; --card:#FFFFFF;
+  --blue:#3B6FD4; --blue-d:#264C99; --blue-soft:#EAF2FF;
+  --orange:#F59E2B; --orange-d:#B56B06; --orange-soft:#FFF2DD;
+  --green:#2E9E6B; --green-d:#1C7650; --green-soft:#E7F7EF;
+  --violet:#7C63D8; --violet-d:#5A42B0; --violet-soft:#F1EDFF;
+  --pink:#E56897; --pink-d:#B2416D; --pink-soft:#FFEDF4;
+  --red:#E05A6B; --red-d:#B23B4B; --red-soft:#FFE8EB;
+  --shadow:0 14px 34px rgba(24,50,90,.12);
+  --r:26px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+  background:
+    radial-gradient(1000px 540px at 100% 0%, rgba(59,111,212,.15), transparent 65%),
+    radial-gradient(820px 480px at 0% 15%, rgba(245,158,43,.14), transparent 62%),
+    radial-gradient(760px 440px at 88% 100%, rgba(46,158,107,.12), transparent 66%),
+    linear-gradient(180deg,#F7FBFF 0%,#FFF9EF 100%);
+  background-attachment:fixed;
+  line-height:1.5;min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.65;
+  background-image:radial-gradient(rgba(59,111,212,.11) 1.4px, transparent 1.4px);
+  background-size:28px 28px;
+}
+body.dragging{cursor:grabbing}
+body.dragging *{cursor:grabbing!important}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 70px;position:relative;z-index:1}
+.screen{display:none}
+.screen.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.94);opacity:0}70%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--ink)}
+.brand .dot{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#F59E2B 0 50%,#3B6FD4 50% 100%);color:#fff;display:grid;place-items:center;font-size:25px;font-weight:800;box-shadow:0 10px 22px rgba(59,111,212,.28),inset 0 0 0 2px rgba(255,255,255,.38)}
+.brand small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.topbar .spacer{flex:1}
+.icon-btn{border:1px solid #D7E3F6;background:#FFFFFF;color:var(--ink);border-radius:14px;padding:9px 12px;font-size:15px;cursor:pointer;transition:.2s;box-shadow:0 6px 16px rgba(24,50,90,.08)}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 22px rgba(24,50,90,.14)}
+
+.btn{border:0;cursor:pointer;font:inherit;font-weight:750;border-radius:999px;padding:14px 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.15s;text-decoration:none}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(135deg,#4C7FE6,#2C5FC4);color:#fff;box-shadow:0 12px 26px rgba(59,111,212,.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-accent{background:linear-gradient(135deg,#38B985,#1D8759);color:#fff;box-shadow:0 12px 26px rgba(46,158,107,.35)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn-orange{background:linear-gradient(135deg,#F7B13D,#E78B0C);color:#fff;box-shadow:0 12px 26px rgba(245,158,43,.32)}
+.btn-orange:hover{transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid #C9D9F0;box-shadow:0 8px 18px rgba(24,50,90,.08)}
+.btn-ghost:hover{transform:translateY(-2px);background:var(--blue-soft);border-color:var(--blue)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+
+/* ---------- главная ---------- */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center;background:linear-gradient(135deg,#FFFEF9 0%,#F4F9FF 55%,#FFF7EA 100%);border:2px solid #F1DFC0;border-radius:34px;padding:36px 36px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:22px;right:22px;top:12px;height:10px;border-radius:8px;opacity:.95;
+  background:repeating-linear-gradient(90deg,transparent 0 12px,#9DBBFF 12px 26px,transparent 26px 38px,#9EDFC4 38px 52px,transparent 52px 64px,#FFD08A 64px 78px,transparent 78px 90px,#F6A8C4 90px 104px,transparent 104px 116px)}
+.hero::after{content:"±";position:absolute;right:3%;bottom:-108px;font-size:310px;line-height:1;color:rgba(59,111,212,.07);pointer-events:none;font-family:Georgia,serif;font-weight:700}
+.hero > div{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#F59E2B,#E36F2F);padding:7px 14px;border-radius:999px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.hero h1{font-size:clamp(34px,4.5vw,56px);line-height:1.02;margin:0 0 12px;letter-spacing:-1.4px;color:var(--ink)}
+.hero h1 .hl{background:linear-gradient(120deg,#2C5FC4 0%,#2E9E6B 48%,#F08A2E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:16px;color:#4E5C75;margin:0 0 20px;max-width:560px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-note{font-size:12.5px;color:var(--muted);font-weight:700;max-width:210px;line-height:1.35}
+
+.hero-art{position:relative;min-height:345px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-bubble{position:absolute;top:2px;left:50%;transform:translateX(-50%) rotate(-1.5deg);background:#fff;border:2px solid #FFD5A0;color:#7B4A0B;border-radius:18px;padding:8px 14px;font-size:12.5px;font-weight:750;box-shadow:0 8px 18px rgba(120,80,20,.12);white-space:nowrap;z-index:4}
+.hero-bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #FFD5A0;border-bottom:2px solid #FFD5A0;transform:translateX(-50%) rotate(45deg)}
+.mascots{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:32px;position:relative;z-index:3}
+.mascot-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mascot-item .mascot{width:122px;height:auto;filter:drop-shadow(0 14px 18px rgba(24,50,90,.2));animation:floaty 5.5s ease-in-out infinite}
+.mascot-item.zero .mascot{width:106px;animation-delay:.45s}
+.mascot-item.minus .mascot{animation-delay:.15s}
+.mascot-item.plus .mascot{animation-delay:.7s}
+.mascot-name{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.hero-axis{position:relative;width:360px;max-width:100%;height:3px;border-radius:99px;background:linear-gradient(90deg,#3B6FD4,#7E92B4 50%,#F59E2B);margin-top:10px;z-index:2}
+.hero-axis::before{content:"";position:absolute;left:-8px;top:50%;border:8px solid transparent;border-right-color:#3B6FD4;transform:translateY(-50%)}
+.hero-axis::after{content:"";position:absolute;right:-8px;top:50%;border:8px solid transparent;border-left-color:#F59E2B;transform:translateY(-50%)}
+.hero-axis .htick{position:absolute;top:-5px;width:2px;height:13px;border-radius:99px;background:#A7B8D3;transform:translateX(-50%)}
+.hero-axis .hlabel{position:absolute;top:13px;transform:translateX(-50%);font-family:Cambria,Georgia,serif;font-size:12px;font-weight:700;color:#687792}
+.hero-axis .hlabel.zero{color:var(--green-d)}
+.chip{position:absolute;background:var(--card);border-radius:14px;padding:7px 12px;font-weight:800;font-size:14px;box-shadow:0 10px 22px rgba(24,50,90,.14);border:2px solid #CADCF7;color:var(--ink);z-index:2}
+.chip.c1{left:0;top:34%;transform:rotate(-6deg);background:var(--blue-soft);border-color:#B9D2FF;color:var(--blue-d)}
+.chip.c2{right:0;top:30%;transform:rotate(5deg);background:var(--orange-soft);border-color:#F5D39A;color:var(--orange-d)}
+.chip.c3{left:6%;bottom:6%;transform:rotate(3deg);background:var(--green-soft);border-color:#ADE6C8;color:var(--green-d)}
+
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}
+.stat span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.stat .ico{float:right;font-size:20px}
+.home-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 4px 12px;flex-wrap:wrap}
+.home-row h3{margin:0;font-size:20px;letter-spacing:-.4px;color:var(--ink)}
+.mini-link{border:0;background:transparent;color:var(--blue-d);font:inherit;font-weight:800;font-size:13px;cursor:pointer;padding:6px 0}
+.mini-link:hover{text-decoration:underline}
+.chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.chapter-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);display:flex;gap:13px;align-items:center;cursor:pointer;transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(24,50,90,.16)}
+.chapter-card .ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none;background:var(--c);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 7px 14px rgba(24,50,90,.15)}
+.chapter-card .ico.small,.set-card .emoji.small{font-size:15px;font-weight:850;letter-spacing:-.4px}
+.chapter-card h4{margin:0;font-size:14.5px;color:var(--ink)}
+.chapter-card p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.chapter-card .seen{margin-left:auto;font-size:13px;font-weight:800;color:#F2A03D;letter-spacing:1px;white-space:nowrap}
+.chapter-card .seen .empty,.set-card .best .empty{color:#C8D3E5}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.how .card{padding:16px 18px}
+.how h5{margin:0 0 6px;font-size:14px;color:var(--ink)}
+.how p{margin:0;font-size:13px;color:var(--muted)}
+.footnote{margin-top:16px;font-size:11.5px;color:#8A96AB;line-height:1.45}
+.reset{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.2s}
+.reset:hover{background:var(--red-soft);color:var(--red-d);border-color:#F3C3CA}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ---------- сортировка на главной ---------- */
+.sort-cta{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#FFF8EA 0%,#FFF0F6 55%,#EEF8FF 100%);border:2px solid #FFD9A6;border-radius:26px;padding:20px 22px;box-shadow:var(--shadow);margin-top:16px;position:relative;overflow:hidden}
+.sort-cta::after{content:"0";position:absolute;right:25%;bottom:-70px;font-size:180px;font-family:Georgia,serif;font-weight:700;color:rgba(245,158,43,.09);pointer-events:none}
+.sort-cta-ico{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#F59E2B,#E56897);display:grid;place-items:center;font-size:31px;flex:none;color:#fff;position:relative;z-index:1;box-shadow:0 10px 20px rgba(229,104,151,.25),inset 0 0 0 3px rgba(255,255,255,.3)}
+.sort-cta-copy{flex:1;min-width:0;position:relative;z-index:1}
+.sort-kicker{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange-d)}
+.sort-cta h3{margin:2px 0 4px;font-size:21px;letter-spacing:-.3px;color:var(--ink)}
+.sort-cta p{margin:0 0 8px;color:var(--muted);font-size:13px;max-width:630px}
+.sort-signs{display:flex;flex-wrap:wrap;gap:6px}
+.sg{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid}
+.sg.green{color:var(--green-d);background:var(--green-soft);border-color:#B7E8CD}
+.sg.orange{color:var(--orange-d);background:var(--orange-soft);border-color:#F3D3A2}
+.sg.blue{color:var(--blue-d);background:var(--blue-soft);border-color:#C5D8F5}
+.sg.violet{color:var(--violet-d);background:var(--violet-soft);border-color:#D9CFF5}
+.sort-cta-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.sort-cta-stars{font-size:15px;letter-spacing:2px;font-weight:800;color:#F2A03D;line-height:1}
+.sort-cta-stars .empty{color:#D5DEEB}
+
+/* ---------- выбор темы ---------- */
+.section-head{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.section-head h2{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:-.5px;color:var(--ink)}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.back{border:2px solid #D5E2F5;background:#fff;color:var(--ink);border-radius:14px;width:44px;height:44px;font-size:19px;cursor:pointer;box-shadow:0 8px 18px rgba(24,50,90,.10);transition:.2s;flex:none}
+.back:hover{transform:translateX(-3px);border-color:var(--blue)}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.set-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:24px;padding:20px 20px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.set-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(24,50,90,.18)}
+.set-card .emoji{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:var(--c);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 6px 13px rgba(24,50,90,.14)}
+.set-card h3{margin:10px 0 6px;font-size:16.5px;color:var(--ink)}
+.set-card p{margin:0;color:var(--muted);font-size:13px;min-height:56px}
+.set-card .best{margin-top:10px;font-size:13px;font-weight:800;color:#E08A00}
+.set-card .best .empty{color:#C2CCDE}
+.set-card .go{margin-top:10px;font-size:12px;font-weight:800;color:var(--c)}
+
+/* ---------- игра ---------- */
+.game-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gbar{flex:1;height:14px;background:#E1E9F5;border-radius:99px;overflow:hidden;border:1px solid #D3DFF1}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5BC79E,var(--orange));border-radius:99px;transition:width .3s}
+.gcount{font-weight:800;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.score-pill{background:var(--orange-soft);color:var(--orange-d);font-weight:800;border-radius:999px;padding:8px 14px;font-size:13.5px;white-space:nowrap;border:1px solid #F3D3A2}
+.task-card{padding:22px 24px 20px}
+.task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px}
+.task-kicker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.task-tag{display:inline-block;border:1px solid #D8E3F4;border-radius:999px;padding:3px 9px;font-size:10.5px;letter-spacing:.3px;text-transform:none;font-weight:750}
+.task-head h2{font-size:20px;line-height:1.25;margin:7px 0 0;letter-spacing:-.2px;color:var(--ink)}
+.task-help{font-size:12px;font-weight:700;color:var(--muted);background:#F7FAFF;border:1px dashed #C9D9F0;border-radius:14px;padding:7px 11px;white-space:nowrap;flex:none}
+.task-help b{color:var(--blue-d)}
+.line-panel{margin:10px 0 14px;background:#FBFDFF;border:1px solid #E4ECF8;border-radius:24px;padding:8px 0 2px;overflow:hidden}
+.line-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 24px 0}
+.legs{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:11.5px;font-weight:800}
+.leg.neg{color:var(--blue-d)}
+.leg.zero{color:var(--green-d)}
+.leg.pos{color:var(--orange-d)}
+.unit-note{font-size:11.5px;color:var(--muted);font-weight:700;background:#F6F9FF;border:1px solid #DDE8F7;border-radius:999px;padding:4px 10px}
+.line-scroll{overflow-x:auto;padding:0 0 2px}
+.line-wrap{min-width:720px;padding:0 16px 2px}
+.plot{position:relative;height:252px;margin:0 38px}
+.plot::before{content:"";position:absolute;left:-34px;right:-34px;top:30px;bottom:14px;border-radius:28px;background:linear-gradient(90deg,rgba(59,111,212,.09) 0 50%,rgba(245,158,43,.10) 50% 100%);border:1px solid rgba(210,224,243,.75);z-index:0}
+.axis{position:absolute;left:-28px;right:-28px;top:174px;height:4px;border-radius:99px;background:linear-gradient(90deg,#3B6FD4 0%,#5E769D 48%,#E7A23D 100%);z-index:2}
+.axis::before{content:"";position:absolute;left:-8px;top:50%;border:8px solid transparent;border-right-color:#3B6FD4;transform:translateY(-50%)}
+.axis::after{content:"";position:absolute;right:-8px;top:50%;border:8px solid transparent;border-left-color:#F59E2B;transform:translateY(-50%)}
+#ticks{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tick{position:absolute;top:166px;width:2px;height:16px;border-radius:99px;background:#B9C7DB;transform:translateX(-50%)}
+.tick.major{top:162px;height:25px;width:2.5px;background:#788DAE}
+.tick .lbl{position:absolute;left:50%;top:33px;transform:translateX(-50%);font-family:Cambria,Georgia,serif;font-size:12.5px;font-weight:700;color:#40506C;white-space:nowrap}
+.tick.neg .lbl{color:var(--blue-d)}
+.tick.pos .lbl{color:var(--orange-d)}
+.tick.zero .lbl{color:var(--green-d);background:var(--green-soft);border-radius:8px;padding:1px 6px}
+#markers{position:absolute;inset:0;z-index:5;pointer-events:none}
+.marker{position:absolute;top:64px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:850;font-size:20px;border:3px solid #fff;box-shadow:0 8px 16px rgba(24,50,90,.22),inset 0 0 0 2px rgba(255,255,255,.22);transform:translateX(-50%);cursor:grab;touch-action:none;pointer-events:auto;transition:transform .15s,box-shadow .2s}
+.marker::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:64px;border-radius:99px;background:var(--mcolor);opacity:.6;transform:translateX(-50%);z-index:-1}
+.marker.neg{--mcolor:var(--blue)}
+.marker.pos{--mcolor:var(--orange)}
+.marker.zero{--mcolor:var(--green)}
+.marker{background:var(--mcolor)}
+.marker:hover{transform:translateX(-50%) scale(1.08)}
+.marker.drag-src{opacity:.25}
+.marker.ok{box-shadow:0 0 0 4px rgba(46,158,107,.30),0 8px 16px rgba(24,50,90,.2)}
+.marker.bad{box-shadow:0 0 0 4px rgba(224,90,107,.30),0 8px 16px rgba(24,50,90,.2);animation:shake .35s}
+.mk-flag{position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;border:2px solid #fff}
+.marker.ok .mk-flag{background:var(--green)}
+.marker.bad .mk-flag{background:var(--red)}
+.drag-ghost{position:fixed;left:0;top:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:850;font-size:20px;border:3px solid #fff;background:var(--mcolor);box-shadow:0 18px 38px rgba(24,50,90,.3);pointer-events:none;z-index:1000;transform:translate(-50%,-50%) scale(1.08)}
+.drag-ghost.neg{--mcolor:var(--blue)} .drag-ghost.pos{--mcolor:var(--orange)} .drag-ghost.zero{--mcolor:var(--green)}
+.drag-ghost{background:var(--mcolor)}
+
+.tray-wrap{margin-top:2px}
+.tray-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 4px 8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.tray-head .small{font-size:12px;font-weight:600;color:var(--muted)}
+.tray{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:68px;background:#F8FBFF;border:1.5px dashed #C9D9F0;border-radius:18px;padding:10px 12px}
+.token{display:flex;align-items:center;gap:10px;border-radius:16px;padding:7px 14px 7px 7px;background:#fff;border:2px solid var(--mcolor);box-shadow:0 4px 0 rgba(31,45,73,.08);cursor:grab;touch-action:none;user-select:none;transition:transform .15s,box-shadow .15s}
+.token:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(31,45,73,.1)}
+.token:active{cursor:grabbing}
+.token.neg{--mcolor:var(--blue)} .token.pos{--mcolor:var(--orange)} .token.zero{--mcolor:var(--green)}
+.token .letter{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--mcolor);color:#fff;font-weight:850;font-size:19px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.token .coord{font-family:Cambria,Georgia,serif;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
+.mixedfrac{display:inline-flex;align-items:center;gap:2px;vertical-align:-.12em;line-height:1}
+.mixedfrac .fminus{margin-right:1px}
+.mixedfrac .fwhole{font-size:.95em}
+.mixedfrac .stackfrac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:.72em;font-weight:700}
+.stackfrac .fnum{padding:0 2px 1px;border-bottom:1.5px solid currentColor}
+.stackfrac .fden{padding:1px 2px 0}
+.feedback .mixedfrac{vertical-align:-.05em}
+.inlfrac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:-.16em;line-height:1;font-size:.78em;font-weight:800;margin:0 2px;white-space:nowrap}
+.inlfrac .num{padding:0 2px 1px;border-bottom:1.5px solid currentColor}
+.inlfrac .den{padding:1px 2px 0}
+.tray-empty{font-size:13px;font-weight:700;color:var(--green-d);padding:6px 4px}
+.task-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.feedback{margin-top:16px;text-align:left;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:pop .3s ease;border:1px solid #D9E5F6;background:#F7FAFF}
+.feedback.ok{background:var(--green-soft);border-color:#B5E6CB}
+.feedback.no{background:var(--orange-soft);border-color:#F3D3A2}
+.feedback .av{width:58px;flex:none;display:flex;justify-content:center}
+.feedback .av .mascot{width:56px!important;height:auto!important;animation:none!important;filter:none!important;display:block}
+.feedback h4{margin:0 0 4px;font-size:15px}
+.feedback p{margin:0;font-size:14px;color:#35405F;line-height:1.45}
+.feedback p b{color:var(--ink)}
+.next-row{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* ---------- сортировка ---------- */
+.sort-card{padding:20px 24px 20px}
+.sort-note{margin:0 0 14px;padding:10px 14px;border-radius:16px;background:var(--orange-soft);border:1px solid #F3D3A2;color:#5A400F;font-size:13.5px;line-height:1.45}
+.sort-note b{color:var(--ink)}
+.sort-source-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 4px 8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.sort-source-head span:last-child{font-weight:600;color:var(--muted);font-size:12px}
+.sort-source{display:flex;flex-wrap:wrap;gap:9px;min-height:64px;background:#F8FBFF;border:1.5px dashed #C9D9F0;border-radius:18px;padding:11px 12px}
+.sort-src{--mcolor:var(--blue);display:inline-flex;align-items:center;justify-content:center;min-width:62px;min-height:46px;border:2px solid var(--mcolor);background:#fff;border-radius:14px;padding:6px 13px;font:inherit;font-family:Cambria,Georgia,serif;font-size:19px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:none;box-shadow:0 4px 0 rgba(31,45,73,.07);transition:.15s}
+.sort-src.neg{--mcolor:var(--blue)}
+.sort-src.pos{--mcolor:var(--orange)}
+.sort-src.zero{--mcolor:var(--green)}
+.sort-src:hover{transform:translateY(-2px)}
+.sort-src.selected{outline:3px solid #3B6FD4;outline-offset:2px;transform:translateY(-2px);box-shadow:0 7px 0 rgba(59,111,212,.16)}
+.sort-src:disabled{cursor:default}
+.sort-src:disabled:hover{transform:none}
+.sort-status{margin:10px 2px;padding:8px 12px;border-radius:12px;background:#F6F9FF;border:1px solid #E0E9F7;color:var(--blue-d);font-size:12.5px;font-weight:700;min-height:36px;line-height:1.35}
+.sort-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sort-cat{--c:var(--green);--cd:#F2FBF6;--cs:#B9E8CF;background:var(--cd);border:1.5px solid var(--cs);border-top:5px solid var(--c);border-radius:20px;padding:12px 14px;min-height:166px;cursor:pointer;transition:.2s;position:relative}
+.sort-cat:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(24,50,90,.10)}
+.sort-cat.locked{cursor:default}
+.sort-cat.locked:hover{transform:none;box-shadow:none}
+.sort-cat.cat-nonneg{--c:#2E9E6B;--cd:#F2FBF6;--cs:#B9E8CF}
+.sort-cat.cat-pos{--c:#F59E2B;--cd:#FFF8EC;--cs:#F3D3A2}
+.sort-cat.cat-neg{--c:#3B6FD4;--cd:#F3F7FF;--cs:#C5D8F5}
+.sort-cat.cat-nonpos{--c:#7C63D8;--cd:#F7F4FF;--cs:#D9CFF5}
+.sort-cat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sort-cat-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sort-cat-title h3{margin:0;font-size:16px;color:var(--ink)}
+.sort-cat-rule{font-size:11.5px;font-weight:800;color:var(--c);background:#fff;border:1px solid var(--cs);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.sort-cat-sub{font-size:11.5px;color:var(--muted);margin:3px 0 8px;line-height:1.3}
+.cat-count{font-size:11.5px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--cs);border-radius:999px;padding:3px 8px;flex:none;white-space:nowrap}
+.sort-cat-chips{display:flex;flex-wrap:wrap;gap:7px;min-height:58px;padding:8px;background:rgba(255,255,255,.7);border:1.5px dashed var(--cs);border-radius:14px;align-content:flex-start}
+.sort-empty{font-size:11.5px;color:var(--muted);font-weight:600;padding:4px}
+.sort-tag{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--mcolor);border-radius:11px;background:#fff;padding:4px 8px;font:inherit;font-family:Cambria,Georgia,serif;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 rgba(31,45,73,.06)}
+.sort-tag.neg{--mcolor:var(--blue)}
+.sort-tag.pos{--mcolor:var(--orange)}
+.sort-tag.zero{--mcolor:var(--green)}
+.sort-tag .x{font-family:Georgia,"Times New Roman",serif;font-size:13px;color:var(--muted);font-weight:700;margin-left:1px}
+.sort-tag:hover{border-color:var(--red)}
+.sort-tag.bad{border-color:var(--red);background:var(--red-soft)}
+.sort-tag.ok{border-color:var(--green);background:var(--green-soft)}
+.sort-tag:disabled{cursor:default}
+.sort-tag:disabled .x{display:none}
+.cat-status{margin-top:8px;font-size:11.5px;font-weight:700;line-height:1.35;color:var(--red-d)}
+.cat-status.ok{color:var(--green-d)}
+.cat-status .small{color:var(--muted);font-weight:600}
+.sort-feedback-stars{font-size:28px;letter-spacing:3px;line-height:1;margin:4px 0 2px}
+.sort-feedback-stars .on{color:#F4B400;text-shadow:0 2px 0 #B8771F}
+.sort-feedback-stars .off{color:#D8E1EE}
+
+/* ---------- результат ---------- */
+.result{max-width:650px;margin:0 auto;text-align:center;padding:26px 28px 30px;position:relative;overflow:hidden}
+.result::before{content:"±";position:absolute;left:16px;top:-48px;font-size:190px;color:rgba(59,111,212,.09);font-family:Georgia,serif;font-weight:700;pointer-events:none}
+.result::after{content:"";position:absolute;right:-70px;bottom:-80px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,43,.18),transparent 68%)}
+.result .greet{position:relative;z-index:1;font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--orange-d);margin-bottom:6px}
+.result-mascot{position:relative;z-index:1;display:flex;justify-content:center;margin:0 auto -4px}
+.result-mascot .mascot{width:108px!important;height:auto!important;animation:floaty 5s ease-in-out infinite}
+.result .stars{position:relative;z-index:1;font-size:48px;letter-spacing:6px;line-height:1;margin-top:4px}
+.result .stars .on{color:#F4B400;text-shadow:0 2px 0 #B8771F}
+.result .stars .off{color:#D8E1EE}
+.result h2{position:relative;z-index:1;margin:8px 0 4px;font-size:28px;color:var(--ink)}
+.result .score{position:relative;z-index:1;color:var(--muted);font-size:16px}
+.result .msg{position:relative;z-index:1;margin:14px auto;max-width:450px;background:var(--orange-soft);border-radius:18px;padding:14px 18px;font-size:14.5px;color:#5A400F}
+.result-actions{position:relative;z-index:1;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:27px 24px 24px}
+  .hero-art{min-height:300px;margin-top:4px}
+  .hero::after{font-size:240px;bottom:-80px}
+  .dash{grid-template-columns:repeat(2,1fr)}
+  .chapters{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr}
+  .wrap{padding:16px 14px 60px}
+  .task-head{flex-direction:column;gap:8px}
+  .task-help{white-space:normal}
+  .task-card{padding:18px 14px 16px}
+  .line-top{padding:2px 14px 0}
+  .plot{margin:0 30px}
+  .line-wrap{min-width:700px;padding:0 10px 2px}
+  .hero-axis{width:330px}
+  .result::before{font-size:140px;top:-30px}
+  .sort-cta{flex-wrap:wrap}
+  .sort-cta-side{flex-direction:row;align-items:center;width:100%;justify-content:space-between}
+}
+@media (max-width:600px){
+  .brand{font-size:16px}
+  .brand .dot{width:40px;height:40px;border-radius:12px;font-size:22px}
+  .hero h1{font-size:36px}
+  .hero-art{min-height:270px}
+  .mascot-item .mascot{width:100px}
+  .mascot-item.zero .mascot{width:88px}
+  .hero-bubble{font-size:11px;padding:6px 10px}
+  .chip{font-size:12px;padding:5px 9px}
+  .chapters{grid-template-columns:1fr}
+  .sets{grid-template-columns:1fr}
+  .game-top{gap:8px}
+  .gcount{font-size:12px}
+  .score-pill{padding:6px 10px;font-size:12px}
+  .task-head h2{font-size:17px}
+  .task-actions .btn{flex:1}
+  .result h2{font-size:23px}
+  .result{padding:22px 16px 24px}
+  .sort-cta{flex-direction:column;align-items:flex-start;padding:18px}
+  .sort-cta-side{width:100%;flex-direction:column;align-items:stretch}
+  .sort-cta-side .btn{flex:1}
+  .sort-cats{grid-template-columns:1fr}
+  .sort-card{padding:16px 12px}
+}
+
+/* ================= зимнее оформление ================= */
+body{background:#071A3A;color:var(--ink)}
+body::before{display:none!important}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(2,15,39,.48) 100%)}
+body.modal-open{overflow:hidden}
+.winter-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.stage{position:relative;z-index:3;max-width:1520px;margin:0 auto;padding:18px 28px 44px}
+.winter-header{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;align-items:start;gap:10px;position:relative;z-index:5}
+.logo-sign{position:relative;display:inline-flex;align-items:center;gap:11px;margin-top:2px;padding:12px 17px 13px 14px;border-radius:16px 16px 15px 18px;background:linear-gradient(145deg,#9D5A2C,#6F3A1E 68%,#5A2D17);border:2px solid #E6B683;box-shadow:0 12px 26px rgba(4,20,40,.45),inset 0 1px 0 rgba(255,255,255,.35);transform:rotate(-2deg);color:#FFF4E0;text-shadow:0 2px 2px rgba(40,15,0,.4);width:max-content;max-width:240px}
+.logo-sign::before{content:"";position:absolute;left:10px;right:16px;top:-10px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 50% 80%,#FFFFFF,#D6EEFF 72%,rgba(214,238,255,.2) 100%);box-shadow:0 3px 7px rgba(255,255,255,.5);opacity:.96}
+.logo-sign .tri{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(255,244,224,.13);border:1px solid rgba(255,224,184,.45)}
+.logo-sign .tri svg{width:32px;height:32px;display:block}
+.logo-sign b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:.2px;line-height:1.05}
+.logo-sign span{display:block;font-size:15px;font-weight:800;margin-top:2px;letter-spacing:.4px}
+.title-wrap{text-align:center;padding-top:0}
+.title-wrap h1{margin:0;font-family:"Gabriola","Segoe Script","Georgia",serif;font-weight:700;font-size:clamp(58px,7.2vw,104px);line-height:.86;letter-spacing:.5px;color:#FBFFFF;text-shadow:0 2px 0 #B7E2FF,0 4px 0 #78ACDA,0 8px 0 #4D84B7,0 13px 24px rgba(1,18,50,.72),0 0 38px rgba(164,225,255,.62)}
+.ribbon{position:relative;display:inline-block;margin-top:7px;padding:8px 36px 9px;background:linear-gradient(180deg,#FFFFFF,#E8F6FF);color:#12477C;border:2px solid #F2C564;border-radius:11px;font-weight:800;font-size:15px;letter-spacing:.15px;box-shadow:0 8px 20px rgba(2,23,58,.38),inset 0 -2px 0 rgba(120,180,220,.16)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:9px;width:32px;height:80%;background:linear-gradient(180deg,#FFF7DE,#E1B858);z-index:-1;border:1px solid #D9AC4D}
+.ribbon::before{left:-23px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
+.ribbon::after{right:-23px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+.controls{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+.glass-btn{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.62);background:linear-gradient(160deg,rgba(61,128,192,.85),rgba(15,59,110,.92));color:#fff;font:inherit;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 10px 20px rgba(2,20,50,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:.18s;display:grid;place-items:center}
+.glass-btn:hover{transform:translateY(-2px) scale(1.04);background:linear-gradient(160deg,rgba(87,158,220,.95),rgba(20,72,130,.98))}
+.glass-btn:active{transform:translateY(1px)}
+.content{display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px;align-items:start;margin-top:-12px;position:relative;z-index:4}
+.mascot-col{position:relative;min-height:670px;padding-top:6px}
+.speech{position:relative;z-index:3;width:278px;margin:0 0 -42px 4px;padding:15px 18px 16px 19px;background:linear-gradient(180deg,#FFFFFF,#F8FDFF);border:2px solid #D4ECFF;border-radius:23px;color:#12395F;font-size:14px;font-weight:750;line-height:1.38;box-shadow:0 18px 30px rgba(3,20,50,.35)}
+.speech::before{content:"";position:absolute;left:46px;bottom:-20px;border:13px solid transparent;border-top-color:#FFFFFF;transform:rotate(-8deg);filter:drop-shadow(0 2px 1px rgba(170,220,255,.7))}
+.speech::after{content:"";position:absolute;left:55px;bottom:-12px;width:27px;height:5px;border-radius:50%;background:rgba(6,35,80,.20);filter:blur(3px)}
+.snowman-wrap{position:relative;z-index:2;width:324px;margin:0 auto;padding-top:18px}
+.snowman-wrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 25px rgba(0,20,48,.35));animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-7px) rotate(.35deg)}}
+.clipboard{position:absolute;z-index:5;left:8px;bottom:4px;width:214px;transform:rotate(-3deg);filter:drop-shadow(0 16px 18px rgba(0,15,40,.32))}
+.clipboard .board{position:relative;background:linear-gradient(145deg,#B86B36,#86431F 65%,#6E3315);padding:10px 11px 12px;border-radius:11px;border:2px solid #E8B77F;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.clipboard .board::before{content:"";position:absolute;left:50%;top:-11px;width:82px;height:20px;border-radius:8px;background:linear-gradient(180deg,#F7F0DE,#CFB88D);border:1px solid #94764C;transform:translateX(-50%);box-shadow:0 2px 3px rgba(30,15,0,.3)}
+.clipboard .paper{background:linear-gradient(155deg,#FFFEF7,#F5F0E0);border-radius:4px;padding:14px 12px 11px;min-height:181px;color:#26354B;position:relative;box-shadow:inset 0 0 0 1px rgba(160,130,80,.2)}
+.clipboard .clip-title{font-family:Georgia,serif;font-size:14px;font-weight:700;text-align:center;color:#71341E;border-bottom:1px solid rgba(140,100,50,.3);padding-bottom:5px;margin-bottom:7px}
+.clipboard ul{list-style:none;margin:0;padding:0}
+.clipboard li{display:flex;align-items:flex-start;gap:7px;font-size:10.5px;font-weight:700;color:#5A5A5A;line-height:1.25;padding:4px 0;transition:.2s}
+.clipboard li .chk{width:14px;height:14px;flex:none;border-radius:3px;border:1.7px solid #7A8E9F;display:grid;place-items:center;margin-top:1px;background:#fff;color:transparent;font-size:10px;font-weight:900}
+.clipboard li.done{color:#1D7654}
+.clipboard li.done .chk{background:#3DBA85;border-color:#2A9D6E;color:#fff}
+.ice-frame{position:relative;overflow:hidden;border-radius:34px;padding:18px 20px 20px;background:radial-gradient(circle at 14% 0%,rgba(255,255,255,.72),transparent 34%),radial-gradient(circle at 88% 88%,rgba(255,255,255,.28),transparent 38%),linear-gradient(155deg,rgba(231,248,255,.96) 0%,rgba(177,224,250,.95) 48%,rgba(134,197,236,.95) 100%);border:4px solid rgba(255,255,255,.78);box-shadow:0 34px 70px rgba(2,22,58,.48),0 0 0 10px rgba(164,223,255,.13),inset 0 0 0 1px rgba(255,255,255,.85),inset 0 18px 34px rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.ice-frame::before{content:"";position:absolute;inset:7px;border-radius:27px;border:1.5px solid rgba(255,255,255,.5);pointer-events:none}
+.ice-frame::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);pointer-events:none}
+.winter-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 4px 12px;position:relative;z-index:2}
+.winter-home-head h2{margin:2px 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.1;color:#083565;letter-spacing:-.2px}
+.winter-home-head p{margin:0;font-size:13px;line-height:1.42;color:#41668A;font-weight:650;max-width:680px}
+.winter-home-head .mini-link{background:rgba(255,255,255,.68);border:1px solid #C6E2F6;border-radius:999px;padding:8px 13px;box-shadow:0 5px 12px rgba(4,40,80,.10);color:#0B4A83}
+.winter-home-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.btn-start{position:relative;border:3px solid #FFE7A3;border-radius:999px;padding:13px 40px 14px;min-width:270px;display:inline-flex;align-items:center;justify-content:center;gap:13px;cursor:pointer;font:inherit;font-size:19px;font-weight:900;letter-spacing:.35px;color:#FFF9E8;background:linear-gradient(180deg,#FF5B5E 0%,#D9253E 60%,#BE1230 100%);box-shadow:0 8px 0 #8B0D22,0 16px 28px rgba(80,0,20,.38),inset 0 0 0 2px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 2px 4px rgba(80,0,0,.42);transition:.14s}
+.btn-start:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-start:active{transform:translateY(4px);box-shadow:0 4px 0 #8B0D22,0 10px 20px rgba(80,0,20,.35),inset 0 0 0 2px rgba(255,255,255,.25)}
+.btn-start .play{font-size:23px;color:#FFE8A0;text-shadow:0 2px 3px rgba(70,0,0,.4)}
+.ice-frame .sort-cta{background:linear-gradient(120deg,#F7FDFF,#ECF8FF 55%,#FFF8E9);border-color:#BFE4F8;box-shadow:0 10px 22px rgba(4,42,84,.10)}
+.ice-frame .dash{margin-top:14px}
+.ice-frame .chapter-card,.ice-frame .stat,.ice-frame .set-card,.ice-frame .task-card,.ice-frame .result{border-color:#C8E5F7}
+.help-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(2,17,43,.68);backdrop-filter:blur(6px)}
+.help-modal[hidden]{display:none}
+.help-card{position:relative;width:min(650px,100%);max-height:90vh;overflow:auto;padding:23px 25px 22px;border-radius:27px;border:3px solid rgba(255,255,255,.88);background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.9),transparent 32%),linear-gradient(155deg,#F9FDFF 0%,#E7F6FF 52%,#C9E9FC 100%);box-shadow:0 34px 86px rgba(0,14,40,.6),inset 0 0 0 1px rgba(255,255,255,.9)}
+.help-card h2{margin:0 0 8px;font-family:Georgia,serif;font-size:26px;color:#083565}
+.help-card p{font-size:13.5px;line-height:1.5;color:#345A7E;margin:0 0 10px}
+.help-card ul{margin:0 0 14px;padding:0 0 0 20px;color:#345A7E;font-size:13.5px;line-height:1.55}
+.help-card li{padding:2px 0}
+.help-x{position:absolute;right:15px;top:15px;width:39px;height:39px;border-radius:50%;border:1.5px solid #B8D9F0;background:#fff;color:#1E4D7E;font-size:24px;font-weight:700;cursor:pointer;line-height:1}
+.help-x:hover{background:#FFF1F4;color:#C41E3A}
+@media (max-width:1180px){
+  .winter-header{grid-template-columns:220px minmax(0,1fr) 220px}
+  .content{grid-template-columns:270px minmax(0,1fr);gap:18px}
+  .speech{width:245px;font-size:13px;padding:13px 15px}
+  .snowman-wrap{width:280px}
+  .clipboard{width:190px;left:0}
+  .logo-sign{padding:10px 13px}
+  .logo-sign b{font-size:15px}.logo-sign span{font-size:13px}
+}
+@media (max-width:980px){
+  .stage{padding:14px 16px 34px}
+  .winter-header{grid-template-columns:1fr auto;gap:6px}
+  .title-wrap{grid-column:1/-1;grid-row:2;margin-top:-4px}
+  .controls{grid-column:2;grid-row:1;justify-content:flex-end}
+  .logo-sign{grid-column:1;grid-row:1}
+  .content{grid-template-columns:1fr;margin-top:4px}
+  .mascot-col{min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:0}
+  .speech{width:min(430px,100%);margin:0 0 8px;text-align:center}
+  .speech::before{left:50%;bottom:-20px;transform:translateX(-50%)}
+  .speech::after{display:none}
+  .snowman-wrap{width:240px;padding-top:0}
+  .clipboard{position:relative;left:auto;bottom:auto;margin:-30px 0 0 130px;width:200px;align-self:flex-start}
+  .ice-frame{border-radius:27px;padding:15px 14px 17px}
+  .ice-frame .chapters{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .stage{padding:10px 10px 28px}
+  .title-wrap h1{font-size:57px}
+  .ribbon{font-size:12px;padding:7px 20px}
+  .ribbon::before,.ribbon::after{width:20px}
+  .logo-sign{padding:8px 10px;gap:8px}.logo-sign .tri{width:34px;height:34px}.logo-sign .tri svg{width:26px;height:26px}.logo-sign b{font-size:14px}.logo-sign span{font-size:12px}
+  .glass-btn{width:39px;height:39px;font-size:18px}
+  .controls{gap:6px}
+  .winter-home-head h2{font-size:21px}
+  .ice-frame .sort-cta{flex-direction:column;align-items:flex-start}
+  .ice-frame .sort-cta-side{width:100%;align-items:stretch}
+  .ice-frame .sort-cta-side .btn{flex:1}
+  .clipboard{margin:-22px 0 0 60px;width:185px}
+  .snowman-wrap{width:218px}
+  .speech{font-size:12px}
+  .ice-frame{padding:12px 10px 14px}
+  .ice-frame .dash{gap:10px}
+}
+
+/* ================= яркий мультяшный слой ================= */
+body{background:#071844}
+body::before{
+  display:block!important;content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(52% 34% at 14% 4%, rgba(255,105,212,.42), transparent 68%),
+    radial-gradient(42% 30% at 86% 7%, rgba(255,231,96,.42), transparent 68%),
+    radial-gradient(56% 34% at 52% 17%, rgba(71,229,255,.38), transparent 70%),
+    radial-gradient(42% 30% at 2% 64%, rgba(74,255,184,.25), transparent 70%),
+    radial-gradient(48% 36% at 98% 64%, rgba(166,112,255,.34), transparent 70%);
+  animation:auroraShift 9s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{from{opacity:.72;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+body::after{background:radial-gradient(ellipse at center,transparent 53%,rgba(6,12,48,.36) 100%)}
+.winter-bg{filter:saturate(1.38) brightness(1.12) contrast(1.04)}
+.title-wrap{position:relative}
+.title-wrap::before,.title-wrap::after{position:absolute;z-index:2;line-height:1;pointer-events:none;text-shadow:0 0 16px currentColor,0 4px 0 rgba(6,34,90,.45)}
+.title-wrap::before{content:"✦";left:2%;top:4%;color:#FFE66E;font-size:52px;animation:twinkle 2.6s ease-in-out infinite alternate}
+.title-wrap::after{content:"❄";right:2%;top:10%;color:#8FF5FF;font-size:55px;animation:twinkle 3.1s ease-in-out .5s infinite alternate}
+@keyframes twinkle{from{opacity:.5;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:scale(1.16) rotate(10deg)}}
+.title-wrap h1{
+  font-family:Georgia,"Times New Roman",serif;font-weight:900;
+  font-size:clamp(44px,5.8vw,88px);line-height:.94;letter-spacing:.4px;
+  color:#FFF18A;-webkit-text-stroke:4px #0B2E69;paint-order:stroke fill;
+  text-shadow:0 5px 0 #0E56AA,0 9px 0 #093C82,0 15px 22px rgba(1,10,42,.72),0 0 38px rgba(255,224,92,.68);
+}
+.ribbon{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFEFB0 38%,#FFD24D 100%);color:#0A3676;
+  border:3px solid #FFFFFF;font-family:Georgia,"Times New Roman",serif;font-size:15.5px;
+  box-shadow:0 5px 0 #C60F30,0 10px 0 #8F0A22,0 16px 26px rgba(30,0,30,.38),inset 0 2px 0 #fff;
+  text-shadow:0 1px 0 #fff;
+}
+.ribbon::before,.ribbon::after{background:linear-gradient(180deg,#FFD24D,#F09B12);border:2px solid #B86600}
+.logo-sign{
+  background:linear-gradient(145deg,#D67C38 0%,#A05122 58%,#6E3213 100%);border:3px solid #FFD17A;
+  box-shadow:0 8px 0 #3C1604,0 16px 26px rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.42);
+}
+.logo-sign b,.logo-sign span{font-family:Georgia,"Times New Roman",serif;text-shadow:0 2px 0 #3B1605}
+.glass-btn{width:50px;height:50px;border:3px solid #FFFFFF;font-family:Georgia,"Times New Roman",serif;box-shadow:0 5px 0 #0A2B56,0 11px 18px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.6);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.glass-btn:nth-child(1){background:linear-gradient(145deg,#FFE96C,#F2A31C);color:#684000}
+.glass-btn:nth-child(2){background:linear-gradient(145deg,#8AF4BD,#13A66C);color:#fff}
+.glass-btn:nth-child(3){background:linear-gradient(145deg,#FF9BD4,#E2318A);color:#fff}
+.glass-btn:nth-child(4){background:linear-gradient(145deg,#7DDBFF,#176FE0);color:#fff}
+.glass-btn:hover{transform:translateY(-3px) scale(1.08) rotate(-4deg)}
+.mascot-col::before{
+  content:"";position:absolute;z-index:0;left:50%;top:45%;width:420px;height:520px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,238,125,.36),rgba(129,228,255,.18) 45%,transparent 72%);
+  border-radius:50%;filter:blur(6px);pointer-events:none;
+}
+.ice-frame{
+  border:6px solid #F8FEFF;border-radius:40px;
+  background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.92),transparent 28%),radial-gradient(circle at 88% 100%,rgba(255,255,255,.26),transparent 36%),linear-gradient(155deg,#D8FAFF 0%,#9BE9FF 26%,#57C6FF 58%,#2E8DEB 100%);
+  box-shadow:0 0 0 4px #154991,0 0 0 10px rgba(255,255,255,.55),0 32px 58px rgba(1,15,48,.65),inset 0 0 0 2px rgba(255,255,255,.82),inset 0 20px 36px rgba(255,255,255,.26);
+}
+.ice-frame::before{inset:10px;border:2px solid rgba(255,255,255,.55)}
+.ice-frame::after{height:10px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.96),transparent)}
+.winter-home-head .eyebrow{font-family:Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#FFD85B,#FF912C);color:#5B3600;box-shadow:0 4px 0 #A85E00,inset 0 2px 0 rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.winter-home-head h2{font-family:Georgia,"Times New Roman",serif;font-size:29px;color:#073A75;text-shadow:0 2px 0 #fff,0 5px 0 rgba(15,79,150,.18);letter-spacing:.1px}
+.winter-home-head p{color:#083B6D;font-weight:750;background:rgba(255,255,255,.62);border:2px solid rgba(255,255,255,.86);border-radius:15px;padding:7px 11px;display:inline-block;box-shadow:0 3px 0 rgba(25,95,165,.18)}
+.winter-home-head .mini-link{font-family:Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#FFFFFF,#E7F7FF);border:2px solid #fff;color:#0A437F;box-shadow:0 4px 0 #1B62B3,0 8px 14px rgba(0,20,60,.18)}
+.dash{gap:14px;margin-top:14px}
+.dash .stat{
+  color:#fff;border:3px solid #fff;border-radius:25px;padding:15px 16px;
+  box-shadow:0 7px 0 var(--sd,#0E469E),0 15px 22px rgba(0,0,0,.30),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -6px 12px rgba(0,0,0,.12);
+}
+.dash .stat:nth-child(1){background:linear-gradient(150deg,#66C7FF 0%,#1E6EE4 100%);--sd:#0D459A}
+.dash .stat:nth-child(2){background:linear-gradient(150deg,#4DE3A6 0%,#10A06A 100%);--sd:#0B6B47}
+.dash .stat:nth-child(3){background:linear-gradient(150deg,#C998FF 0%,#7A45E8 100%);--sd:#4C239F}
+.dash .stat:nth-child(4){background:linear-gradient(150deg,#FFA0B7 0%,#EB3F73 100%);--sd:#9E1D4A}
+.dash .stat b{color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:29px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.dash .stat > span:not(.ico){color:rgba(255,255,255,.95);text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.dash .stat .ico{float:right;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25);font-size:20px;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.16)}
+.chapters{gap:14px}
+.chapter-card{
+  background:#fff;
+  background:linear-gradient(160deg,#FFFFFF 0%,color-mix(in srgb,var(--c) 20%,#FFFFFF) 100%);
+  border:3px solid #fff;border-top:7px solid var(--c);border-radius:25px;padding:16px 18px;
+  box-shadow:0 7px 0 color-mix(in srgb,var(--c) 56%,#0B376C),0 15px 24px rgba(0,10,40,.28),inset 0 2px 0 rgba(255,255,255,.85);
+}
+.chapter-card:hover{transform:translateY(-4px) rotate(-.45deg) scale(1.012)}
+.chapter-card .ico{width:56px;height:56px;border-radius:18px;font-size:28px;border:2.5px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2),0 8px 14px rgba(0,20,60,.25),inset 0 0 0 2px rgba(255,255,255,.35)}
+.chapter-card h4{font-family:Georgia,"Times New Roman",serif;font-size:16px;color:#073167}
+.chapter-card p{font-weight:650;color:#1E4F7E}
+.chapter-card .seen{font-size:16px}
+.set-card{
+  background:#fff;background:linear-gradient(160deg,#FFFFFF 0%,color-mix(in srgb,var(--c) 17%,#FFFFFF) 100%);
+  border:3px solid #fff;border-top:7px solid var(--c);border-radius:25px;
+  box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#0B376C),0 15px 24px rgba(0,10,40,.28);
+}
+.set-card h3{font-family:Georgia,"Times New Roman",serif}
+.set-card .emoji{width:54px;height:54px;border-radius:17px;border:2.5px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.sort-cta{
+  background:linear-gradient(125deg,#FFE36B 0%,#FFB4DE 46%,#7DE8FF 100%);
+  border:4px solid #FFFFFF;border-radius:28px;
+  box-shadow:0 7px 0 #1B5FAE,0 16px 26px rgba(0,10,40,.34),inset 0 2px 0 rgba(255,255,255,.78);
+}
+.sort-cta::after{color:rgba(255,255,255,.28)}
+.sort-cta-ico{width:76px;height:76px;border-radius:24px;border:3px solid #fff;background:linear-gradient(145deg,#FF9F6E,#E53C8E);font-size:37px;transform:rotate(-5deg);box-shadow:0 7px 0 #8D1A59,0 12px 20px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.45)}
+.sort-cta h3{font-family:Georgia,"Times New Roman",serif;font-size:23px;color:#073167;text-shadow:0 2px 0 #fff}
+.sort-cta p{font-weight:700;color:#153F70}
+.sort-cta .sort-kicker{color:#8A2B5B;font-family:Georgia,"Times New Roman",serif}
+.sort-cta .sg{font-family:Georgia,"Times New Roman",serif;border-width:2px;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.sort-cta .btn-orange{font-family:Georgia,"Times New Roman",serif;border:2px solid #fff;box-shadow:0 5px 0 #A75A00,0 10px 18px rgba(93,48,0,.3),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn-start{
+  font-family:Georgia,"Times New Roman",serif;font-size:21px;padding:15px 46px 16px;min-width:300px;border:4px solid #FFF0AE;
+  box-shadow:0 9px 0 #8B0D22,0 18px 30px rgba(80,0,20,.42),0 0 0 5px rgba(255,214,90,.35),inset 0 0 0 3px rgba(255,255,255,.28),inset 0 2px 0 rgba(255,255,255,.55);
+}
+.btn-start .play{font-size:24px;color:#FFF6C4}
+.btn, .btn-start{font-family:Georgia,"Times New Roman",serif}
+.btn:not(.btn-ghost):not(.btn-start){border:2px solid rgba(255,255,255,.82);box-shadow:0 5px 0 rgba(0,0,0,.22),0 10px 18px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-ghost{border:2px solid #fff;background:linear-gradient(180deg,#FFFFFF,#EAF7FF);box-shadow:0 5px 0 #1A5CA6,0 10px 16px rgba(0,10,40,.22),inset 0 2px 0 #fff}
+.reset{border:2px solid #fff;background:linear-gradient(180deg,#FFFFFF,#EAF7FF);box-shadow:0 4px 0 #1A5CA6;font-family:Georgia,"Times New Roman",serif}
+.ice-frame .footnote{color:#F1FBFF;text-shadow:0 1px 3px rgba(0,20,60,.4);font-weight:650}
+.task-card,.result,.sort-card{border:3px solid #fff;box-shadow:0 9px 0 #1B56A2,0 18px 28px rgba(0,10,40,.30),inset 0 2px 0 #fff}
+.token{box-shadow:0 5px 0 rgba(25,70,130,.20),0 8px 13px rgba(0,10,40,.12)}
+.sort-src{box-shadow:0 5px 0 rgba(20,65,120,.18),0 8px 13px rgba(0,10,40,.12)}
+.sort-cat{border-width:3px;box-shadow:0 7px 0 rgba(16,70,140,.22),0 12px 18px rgba(0,10,40,.12)}
+.help-card{border:4px solid #fff;box-shadow:0 0 0 4px #1A5AA8,0 30px 70px rgba(0,10,40,.6)}
+.help-card h2{font-family:Georgia,"Times New Roman",serif;color:#073167}
+@media (max-width:980px){.mascot-col::before{width:330px;height:390px}}
+.section-head h2{font-family:Georgia,"Times New Roman",serif;color:#073A75;text-shadow:0 2px 0 #fff,0 4px 0 rgba(15,79,150,.15)}
+.task-card{background:linear-gradient(160deg,#FFFFFF 0%,#F1FDFF 100%)}
+.task-head h2{font-family:Georgia,"Times New Roman",serif;color:#073A75}
+.task-kicker{font-family:Georgia,"Times New Roman",serif;color:#2A5D96}
+.task-tag{font-family:Georgia,"Times New Roman",serif}
+.task-help{font-weight:650;color:#2C5D8E}
+.line-panel{background:linear-gradient(135deg,#F2FDFF 0%,#E5F4FF 56%,#FFF1FB 100%);border:2px solid #fff;box-shadow:0 5px 0 rgba(24,85,155,.16),inset 0 2px 0 #fff}
+.back{font-family:Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#FFFFFF,#E5F6FF);border:2px solid #fff;box-shadow:0 4px 0 #1A58A8;color:#0B427D}
+.score-pill{font-family:Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#FFE98A,#FFB23E);border:2px solid #fff;color:#5C3500;box-shadow:0 4px 0 #A86500}
+.gbar{background:rgba(255,255,255,.64);box-shadow:inset 0 2px 4px rgba(10,60,120,.18)}
+.gbar i{background:linear-gradient(90deg,#FFD24D,#FF7B82 50%,#68D6FF)}
+.gcount{font-family:Georgia,"Times New Roman",serif;color:#073A75}
+.sort-cat.cat-nonneg{--c:#0E9A63;--cd:linear-gradient(160deg,#F9FFFC,#C7F8E3);--cs:#32BF88}
+.sort-cat.cat-pos{--c:#D97706;--cd:linear-gradient(160deg,#FFFDF4,#FFE7B0);--cs:#F0AE37}
+.sort-cat.cat-neg{--c:#1D63C8;--cd:linear-gradient(160deg,#F8FCFF,#C9E3FF);--cs:#4E9BF0}
+.sort-cat.cat-nonpos{--c:#6D48D9;--cd:linear-gradient(160deg,#FCFAFF,#DDCFFF);--cs:#8D74E9}
+.sort-cat-title h3,.sort-cat-rule{font-family:Georgia,"Times New Roman",serif}
+.sort-cat-rule{background:rgba(255,255,255,.88);border-width:2px}
+@media (max-width:720px){
+  .title-wrap::before,.title-wrap::after{display:none}
+  .title-wrap h1{font-size:45px;-webkit-text-stroke:3px #0B2E69}
+  .glass-btn{width:40px;height:40px}
+  .dash .stat{padding:12px 12px}
+}
+@media (max-width:1366px) and (min-width:981px){
+  .title-wrap::before,.title-wrap::after{display:none}
+}
+@media (max-width:1180px) and (min-width:981px){
+  .controls{gap:6px}
+  .glass-btn{width:44px;height:44px}
+}
+@media (max-width:1080px) and (min-width:981px){
+  .winter-header{grid-template-columns:200px minmax(0,1fr) 200px}
+  .title-wrap h1{font-size:54px}
+  .glass-btn{width:40px;height:40px;font-size:18px}
+}
+
+
+/* ================= Математика 4 класс: игровые элементы ================= */
+.chapters.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chapter-card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.chapter-card:active{transform:translateY(1px) scale(.995)}
+.chapter-card.mode-card{padding:14px 15px}
+.chapter-card.mode-card .ico{width:50px;height:50px;border-radius:16px;font-size:25px}
+.chapter-card.mode-card h4{font-size:15px;line-height:1.18}
+.chapter-card.mode-card p{font-size:12px;line-height:1.3}
+@media (max-width:1180px){.chapters.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.chapters.modes{grid-template-columns:1fr}}
+.sort-cta::after{content:"★";color:rgba(255,255,255,.30)}
+.clipboard .paper{min-height:210px}
+.clipboard li{font-size:10px}
+.task-visual:empty{display:none}
+.visual-box{display:flex;align-items:center;justify-content:center;min-height:120px;padding:14px;margin:4px 0 12px;border-radius:24px;border:2px solid #fff;background:linear-gradient(160deg,#F7FEFF 0%,#E9F6FF 58%,#FFF2FC 100%);box-shadow:0 5px 0 rgba(24,85,155,.16),inset 0 2px 0 #fff;overflow:hidden}
+.visual-box svg{max-width:100%;height:auto;display:block}
+.visual-caption{font-size:12px;font-weight:700;color:#35628F;margin-top:4px;text-align:center}
+.task-card .task-head h2{font-size:21px;line-height:1.28}
+.answer-area{display:flex;flex-direction:column;align-items:center;gap:13px;width:100%;margin:4px 0 2px}
+.answer-prompt{font-size:13px;font-weight:700;color:#3C648E;text-align:center}
+.q-frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:-.34em;line-height:1;font-family:Cambria,Georgia,serif;font-size:.96em;margin:0 .08em;white-space:nowrap;font-weight:700}
+.q-frac .q-num{padding:0 .18em .06em;border-bottom:2px solid currentColor;min-width:.7em;text-align:center}
+.q-frac .q-den{padding:.06em .18em 0;min-width:.7em;text-align:center}
+.q-mixed{display:inline-flex;align-items:center;gap:.16em;vertical-align:-.3em;font-family:Cambria,Georgia,serif;font-weight:700;white-space:nowrap}
+.q-mixed .q-whole{font-size:1em;line-height:1}
+.bar-model{display:flex;gap:3px;width:min(100%,470px);padding:6px;background:#fff;border:2px solid #BFE4F8;border-radius:17px;box-shadow:0 4px 0 rgba(24,85,155,.16),inset 0 2px 0 #fff}
+.bar-model i{flex:1;display:block;height:52px;border-radius:9px;background:linear-gradient(180deg,#FFFFFF,#DDF5FF);border:2px solid #9AD7F2;box-sizing:border-box;min-width:8px}
+.bar-model i.on{background:linear-gradient(160deg,#FFFFFF 0%,var(--fc,#FF9DBB) 72%);border-color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 rgba(0,30,80,.12)}
+.compare-bars{display:flex;flex-direction:column;gap:14px;width:min(100%,580px);align-items:center}
+.compare-row{display:flex;align-items:center;gap:16px;width:100%}
+.compare-row .bar-model{width:min(100%,430px)}
+.compare-label{min-width:58px;text-align:center}
+.pie-svg{filter:drop-shadow(0 8px 8px rgba(0,25,70,.18))}
+.answer-input-line{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.num-input{font:inherit;font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:700;text-align:center;width:170px;height:56px;padding:7px 12px;border:3px solid #fff;border-radius:18px;background:#F9FDFF;color:#083565;outline:none;box-shadow:inset 0 3px 7px rgba(10,60,110,.18),0 5px 0 #1A5AA8}
+.num-input:focus{border-color:#FFD24D;box-shadow:inset 0 3px 7px rgba(10,60,110,.16),0 5px 0 #C68A00}
+.num-input.correct{border-color:#1BAA70;background:#ECFFF5;box-shadow:inset 0 3px 7px rgba(10,90,50,.12),0 5px 0 #128653}
+.num-input.wrong{border-color:#ED355B;background:#FFF0F3;box-shadow:inset 0 3px 7px rgba(120,10,30,.12),0 5px 0 #A61C38}
+.unit-label{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;color:#0A3D70;white-space:nowrap}
+.fraction-entry{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fraction-entry input{width:92px;height:48px;font:inherit;font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;text-align:center;color:#083565;background:#F9FDFF;border:3px solid #fff;border-radius:14px;outline:none;box-shadow:inset 0 3px 7px rgba(10,60,110,.16),0 4px 0 #1A5AA8}
+.fraction-entry input:focus{border-color:#FFD24D}
+.fraction-entry .fbar{width:112px;height:4px;margin:3px 0;border-radius:3px;background:#083565;box-shadow:0 2px 0 rgba(255,255,255,.4)}
+.fraction-entry input.correct{border-color:#1BAA70;background:#ECFFF5}
+.fraction-entry input.wrong{border-color:#ED355B;background:#FFF0F3}
+.coords-entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.coords-entry .paren{font-size:26px;font-weight:700;color:#0A3D70}
+.coords-entry .semicolon{font-size:26px;font-weight:700;color:#0A3D70}
+.coords-entry .num-input{width:95px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:720px}
+.choice-grid.wide{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.choice-btn{font:inherit;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;color:#083565;background:#fff;background:linear-gradient(160deg,#FFFFFF 0%,#EAF8FF 100%);border:3px solid #fff;border-radius:18px;padding:13px 14px;min-height:60px;cursor:pointer;box-shadow:0 5px 0 #1A5AA8,0 10px 16px rgba(0,10,40,.18),inset 0 2px 0 #fff;transition:.16s;white-space:normal}
+.choice-btn:hover{transform:translateY(-2px)}
+.choice-btn.selected{border-color:#FFD24D;background:linear-gradient(160deg,#FFFBDF,#FFEAA4);box-shadow:0 5px 0 #B77A00,0 10px 16px rgba(90,50,0,.2),0 0 0 4px rgba(255,210,77,.28)}
+.choice-btn.correct{background:linear-gradient(160deg,#D9FFEB,#7BE8B5);border-color:#fff;box-shadow:0 5px 0 #128653;color:#063D2C}
+.choice-btn.wrong{background:linear-gradient(160deg,#FFD9E0,#FF8CA4);border-color:#fff;box-shadow:0 5px 0 #A61C38;color:#5C0A1D}
+.choice-btn:disabled{cursor:default;transform:none}
+.choice-btn:disabled:not(.correct):not(.wrong){opacity:.72}
+.answer-note{font-size:14px;font-weight:700;color:#285884;background:rgba(255,255,255,.64);border:2px solid #fff;border-radius:14px;padding:8px 14px;text-align:center}
+.answer-note .chosen{color:#B21E46}
+.answer-note.empty{opacity:.72}
+.feedback .av{font-size:42px;line-height:1;align-items:center;justify-content:center;filter:drop-shadow(0 4px 4px rgba(0,10,40,.18))}
+.result-mascot{font-size:90px;line-height:1;filter:drop-shadow(0 10px 10px rgba(0,10,40,.25))}
+.result .stars .on{color:#F4B400}
+/* ---------- числовой луч ---------- */
+.ray-plot{position:relative;height:126px;width:min(100%,760px);margin:0 auto;padding-top:20px}
+.ray-line{position:absolute;left:3%;right:3%;top:58px;height:7px;border-radius:999px;background:linear-gradient(90deg,#2E7CD9,#7CDDFF 48%,#FF8D42);box-shadow:0 4px 0 rgba(11,52,108,.25),inset 0 2px 0 rgba(255,255,255,.6)}
+.ray-line::after{content:"";position:absolute;right:-13px;top:50%;transform:translateY(-50%);border-left:17px solid #FF8D42;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 3px 0 rgba(11,52,108,.25))}
+.ray-line::before{content:"";position:absolute;left:-7px;top:50%;width:18px;height:18px;border-radius:50%;background:#2E7CD9;transform:translateY(-50%);box-shadow:0 3px 0 rgba(11,52,108,.25)}
+.ray-tick{position:absolute;top:43px;width:32px;height:62px;margin-left:-16px;border:0;background:transparent;padding:0;font:inherit;cursor:default;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+button.ray-tick{pointer-events:auto;cursor:pointer}
+.ray-tick::before{content:"";display:block;width:4px;height:30px;border-radius:2px;background:#1D4D8D;box-shadow:0 2px 0 rgba(255,255,255,.65)}
+.ray-tick .ray-knob{position:absolute;top:13px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #1D4D8D;box-shadow:0 3px 0 rgba(11,52,108,.22);transition:.14s}
+button.ray-tick:hover .ray-knob{transform:scale(1.22);background:#FFE36A;border-color:#B66A00}
+button.ray-tick.active .ray-knob{transform:scale(1.32);background:#FFD24D;border-color:#D72B4A;box-shadow:0 0 0 5px rgba(255,210,77,.38),0 3px 0 rgba(11,52,108,.22)}
+.ray-lab{position:absolute;left:50%;transform:translateX(-50%);top:45px;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;color:#0A3D70}
+button.ray-tick.correct-target .ray-knob{background:#57E0A4;border-color:#0F8A58;box-shadow:0 0 0 5px rgba(87,224,164,.35),0 3px 0 rgba(11,52,108,.22)}
+.ray-marker{position:absolute;top:16px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;color:#C41E3A;font-weight:700;font-size:17px;pointer-events:none}
+.ray-marker .pin{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #E53157;filter:drop-shadow(0 3px 0 rgba(80,0,10,.2));margin-top:3px}
+.ray-marker .pin-label{background:#fff;border:2px solid #E53157;border-radius:10px;padding:1px 8px;box-shadow:0 3px 0 #A7203F}
+/* ---------- координатная плоскость ---------- */
+.plane-svg{width:min(100%,430px);height:auto;overflow:visible}
+.plane-svg text{font-family:Georgia,"Times New Roman",serif;font-weight:700;fill:#0A3D70}
+.plane-svg .grid-line{stroke:#9BD6F3;stroke-width:1.2;opacity:.75}
+.plane-svg .axis-line{stroke:#0B4A91;stroke-width:3;stroke-linecap:round}
+.plane-svg .plane-point{fill:#F24D75;stroke:#fff;stroke-width:3;filter:drop-shadow(0 3px 2px rgba(80,0,20,.22))}
+.plane-svg .point-label{font-size:17px;fill:#B21E46}
+.plane-svg .plane-hit{fill:transparent;stroke:transparent;cursor:pointer;transition:.12s;pointer-events:all}
+.plane-svg .plane-hit:hover{fill:rgba(255,225,90,.65);stroke:#D99A00;stroke-width:2}
+.plane-svg .plane-hit.active{fill:#FFD24D;stroke:#D72B4A;stroke-width:3}
+.plane-svg .plane-hit.correct-target{fill:#7BE8B5;stroke:#0F8A58;stroke-width:3}
+.thermo-svg text{font-family:Georgia,"Times New Roman",serif;font-weight:700;fill:#0A3D70}
+/* ---------- диаграммы и фигуры ---------- */
+.chart-svg{width:min(100%,620px);height:auto}
+.chart-svg text{font-family:Georgia,"Times New Roman",serif;font-weight:700;fill:#0A3D70}
+.chart-svg .bar-label{font-size:14px}
+.chart-svg .chart-value{font-size:15px;fill:#8A2452}
+.chart-svg .axis-mark{font-size:13px}
+.angle-svg{width:min(100%,360px);height:auto}
+.angle-svg text{font-family:Georgia,"Times New Roman",serif;font-weight:700;fill:#0A3D70}
+.angle-svg .angle-arc{fill:none;stroke:#E53157;stroke-width:4;stroke-linecap:round}
+.angle-svg .angle-ray{stroke:#0B4A91;stroke-width:6;stroke-linecap:round}
+.geom-svg{width:min(100%,380px);height:auto}
+.geom-svg text{font-family:Georgia,"Times New Roman",serif;font-weight:700;fill:#0A3D70}
+.geom-svg .shape{fill:#B8EDFF;stroke:#0B4A91;stroke-width:5;filter:drop-shadow(0 7px 5px rgba(0,30,80,.15))}
+.geom-svg .shape-2{fill:#FFD56B;stroke:#B36B00;stroke-width:4}
+.geom-svg .dim{stroke:#1D5DA8;stroke-width:3}
+.motion-scene{width:min(100%,620px);padding:14px 18px;border-radius:22px;background:linear-gradient(160deg,#E9FBFF,#D4F0FF);border:2px solid #fff;box-shadow:inset 0 2px 0 #fff}
+.motion-track{display:flex;align-items:center;justify-content:space-around;gap:18px;min-height:84px;font-size:52px;line-height:1}
+.motion-road{height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,#4B6CA1 0 24px,#F5F9FF 24px 44px);box-shadow:0 3px 0 rgba(12,50,100,.2);margin:4px 0 5px}
+.motion-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.motion-tag{background:#fff;border:2px solid #B9DEF5;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#0A437F}
+.motion-arrow{font-size:32px;color:#D92F5B;font-weight:700;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.magic-grid{display:grid;grid-template-columns:repeat(3,70px);gap:7px;padding:10px;background:#fff;border-radius:18px;border:2px solid #BFE4F8;box-shadow:0 5px 0 rgba(24,85,155,.16)}
+.magic-cell{display:grid;place-items:center;width:70px;height:70px;border-radius:14px;border:2px solid #fff;background:linear-gradient(160deg,#D8F8FF,#8DDAFF);font-family:Cambria,Georgia,serif;font-size:26px;font-weight:700;color:#083565;box-shadow:0 4px 0 #1D5FA6,inset 0 2px 0 rgba(255,255,255,.55)}
+.magic-cell.blank{background:linear-gradient(160deg,#FFF5C9,#FFD84D);color:#8A5000;font-size:28px}
+.sequence-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.seq-chip{min-width:62px;padding:10px 14px;border-radius:16px;background:linear-gradient(160deg,#FFFFFF,#E7F9FF);border:2px solid #fff;box-shadow:0 5px 0 #1D5FA6,inset 0 2px 0 #fff;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:700;text-align:center;color:#073A75}
+.seq-chip.question{background:linear-gradient(160deg,#FFF3BD,#FFD257);color:#7A4A00}
+@media (max-width:720px){
+  .choice-grid{grid-template-columns:1fr}
+  .task-card .task-head h2{font-size:18px}
+  .clipboard .paper{min-height:200px}
+  .ray-plot{width:100%;height:112px}
+  .visual-box{padding:10px;border-radius:18px}
+}
+
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<svg class="winter-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061731"/><stop offset=".32" stop-color="#123A70"/><stop offset=".62" stop-color="#2D6DAA"/><stop offset=".82" stop-color="#74B5DD"/><stop offset="1" stop-color="#D8F3FF"/>
+    </linearGradient>
+    <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCFFFF"/><stop offset="1" stop-color="#B7DEF5"/>
+    </linearGradient>
+    <linearGradient id="house" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123B6D"/><stop offset="1" stop-color="#0A244A"/>
+    </linearGradient>
+    <linearGradient id="houseWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5C3B2B"/><stop offset="1" stop-color="#382018"/>
+    </linearGradient>
+    <linearGradient id="giftRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1445C"/><stop offset="1" stop-color="#A9142A"/>
+    </linearGradient>
+    <linearGradient id="giftGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#D59A22"/>
+    </linearGradient>
+    <linearGradient id="giftTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ED5C8"/><stop offset="1" stop-color="#117C83"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E0F8FF" stop-opacity=".8"/><stop offset=".5" stop-color="#9DD7FF" stop-opacity=".23"/><stop offset="1" stop-color="#9DD7FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonDisc" cx=".36" cy=".32" r=".74">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#DDF6FF"/><stop offset="1" stop-color="#8DCFF1"/>
+    </radialGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".45" stop-color="#FFC75A" stop-opacity=".35"/><stop offset="1" stop-color="#FFC75A" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pine">
+      <polygon points="0,-155 -48,-62 0,-92 48,-62" fill="#0E3F40"/>
+      <polygon points="0,-208 -37,-125 0,-152 37,-125" fill="#115052"/>
+      <polygon points="0,-252 -25,-185 0,-208 25,-185" fill="#155D5C"/>
+      <polygon points="0,-155 -42,-72 0,-96 42,-72" fill="#FFFFFF" opacity=".20"/>
+      <polygon points="0,-208 -32,-134 0,-157 32,-134" fill="#FFFFFF" opacity=".22"/>
+      <polygon points="0,-252 -21,-193 0,-210 21,-193" fill="#FFFFFF" opacity=".24"/>
+      <rect x="-6" y="-66" width="12" height="66" fill="#4B2C1F"/>
+      <g class="lamp"><circle cx="-15" cy="-125" r="3"/><circle cx="18" cy="-170" r="2.8"/><circle cx="-7" cy="-218" r="2.3"/><circle cx="15" cy="-97" r="2.5"/><circle cx="-18" cy="-75" r="2.2"/></g>
+    </g>
+    <g id="giftBox">
+      <rect x="0" y="22" width="82" height="76" rx="5" fill="url(#giftRed)"/>
+      <rect x="-4" y="18" width="90" height="20" rx="4" fill="#C91E3C"/>
+      <rect x="35" y="18" width="12" height="80" fill="url(#giftGold)"/>
+      <path d="M41 24 C25 -2 5 8 20 22 C28 28 37 25 41 24 Z" fill="url(#giftGold)"/>
+      <path d="M41 24 C57 -2 77 8 62 22 C54 28 45 25 41 24 Z" fill="url(#giftGold)"/>
+      <rect x="-4" y="16" width="90" height="9" rx="4" fill="#FFFFFF" opacity=".75"/>
+      <path d="M0 20 Q20 5 44 18 Q65 4 86 20 L82 34 L4 34Z" fill="#FFFFFF" opacity=".82"/>
+    </g>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1320" cy="170" r="240" fill="url(#moonGlow)"/>
+  <circle cx="1320" cy="170" r="47" fill="url(#moonDisc)" opacity=".95"/>
+  <g fill="#FFFFFF" opacity=".72">
+    <circle cx="120" cy="78" r="1.5"/><circle cx="245" cy="142" r="1.2"/><circle cx="340" cy="64" r="1.7"/><circle cx="478" cy="182" r="1"/><circle cx="610" cy="84" r="1.4"/><circle cx="742" cy="150" r="1.2"/><circle cx="865" cy="53" r="1.5"/><circle cx="982" cy="122" r="1"/><circle cx="1110" cy="68" r="1.4"/><circle cx="1205" cy="230" r="1.2"/><circle cx="1435" cy="63" r="1.6"/><circle cx="1510" cy="172" r="1"/><circle cx="186" cy="236" r="1"/><circle cx="392" cy="252" r="1.2"/><circle cx="722" cy="256" r="1"/><circle cx="1040" cy="264" r="1.3"/><circle cx="1280" cy="320" r="1"/><circle cx="1432" cy="290" r="1.4"/>
+  </g>
+  <g opacity=".9">
+    <path d="M0 0 C120 10 210 42 265 112 C200 116 140 110 88 96 C50 72 20 44 0 28Z" fill="#092B2D"/>
+    <path d="M1600 0 C1480 10 1390 42 1335 112 C1400 116 1460 110 1512 96 C1550 72 1580 44 1600 28Z" fill="#092B2D"/>
+    <path d="M0 28 Q90 78 204 86 Q130 104 70 132 Q30 118 0 106Z" fill="#0B3736" opacity=".9"/>
+    <path d="M1600 28 Q1510 78 1396 86 Q1470 104 1530 132 Q1570 118 1600 106Z" fill="#0B3736" opacity=".9"/>
+    <g class="lamp"><circle cx="104" cy="70" r="3"/><circle cx="172" cy="84" r="2.6"/><circle cx="232" cy="82" r="2.3"/><circle cx="1496" cy="70" r="3"/><circle cx="1428" cy="84" r="2.6"/><circle cx="1368" cy="82" r="2.3"/></g>
+  </g>
+  <path d="M0 614 Q 200 540 430 600 T 900 590 T 1300 565 T 1600 600 L1600 1000 L0 1000Z" fill="#89BCDF" opacity=".5"/>
+  <path d="M0 668 Q 260 590 520 650 T 1040 640 T 1600 625 L1600 1000 L0 1000Z" fill="#C9E9FC" opacity=".78"/>
+  <g opacity=".95">
+    <use href="#pine" transform="translate(60 745) scale(1.05)"/>
+    <use href="#pine" transform="translate(160 785) scale(.9)"/>
+    <use href="#pine" transform="translate(1485 755) scale(1.1)"/>
+    <use href="#pine" transform="translate(1550 790) scale(.95)"/>
+  </g>
+  <g transform="translate(22 610)">
+    <rect x="28" y="104" width="148" height="134" rx="4" fill="url(#house)"/>
+    <path d="M10 108 L102 20 L194 108Z" fill="#173F6E"/>
+    <path d="M20 103 Q100 96 102 70 Q105 96 185 103" fill="none" stroke="#EFFDFF" stroke-width="10" stroke-linecap="round" opacity=".95"/>
+    <rect x="57" y="139" width="30" height="38" rx="2" class="window"/>
+    <rect x="112" y="139" width="30" height="38" rx="2" class="window"/>
+    <rect x="87" y="188" width="32" height="50" rx="2" fill="url(#houseWarm)"/>
+    <rect x="55" y="145" width="34" height="2" fill="#6A4B2C" opacity=".5"/><rect x="94" y="139" width="2" height="38" fill="#6A4B2C" opacity=".5"/>
+    <rect x="39" y="118" width="126" height="4" rx="2" fill="#FFFFFF" opacity=".28"/>
+  </g>
+  <g transform="translate(185 665)">
+    <rect x="15" y="72" width="106" height="96" rx="3" fill="#0D2E58"/>
+    <path d="M2 76 L68 18 L133 76Z" fill="#184372"/>
+    <path d="M10 73 Q68 68 68 51 Q72 68 126 73" fill="none" stroke="#EDFDFF" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+    <rect x="39" y="99" width="22" height="28" rx="2" class="window"/>
+    <rect x="78" y="99" width="22" height="28" rx="2" class="window"/>
+    <rect x="61" y="135" width="25" height="33" fill="#3F2318"/>
+  </g>
+  <g transform="translate(1415 610) scale(-1,1) translate(-200,0)">
+    <rect x="28" y="104" width="148" height="134" rx="4" fill="url(#house)"/>
+    <path d="M10 108 L102 20 L194 108Z" fill="#173F6E"/>
+    <path d="M20 103 Q100 96 102 70 Q105 96 185 103" fill="none" stroke="#EFFDFF" stroke-width="10" stroke-linecap="round" opacity=".95"/>
+    <rect x="57" y="139" width="30" height="38" rx="2" class="window"/>
+    <rect x="112" y="139" width="30" height="38" rx="2" class="window"/>
+    <rect x="87" y="188" width="32" height="50" rx="2" fill="url(#houseWarm)"/>
+  </g>
+  <g transform="translate(1365 670) scale(-1,1) translate(-150,0)">
+    <rect x="20" y="72" width="104" height="94" rx="3" fill="#0D2E58"/>
+    <path d="M5 76 L70 18 L135 76Z" fill="#184372"/>
+    <path d="M15 73 Q70 68 70 53 Q74 68 125 73" fill="none" stroke="#EDFDFF" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+    <rect x="38" y="98" width="22" height="28" rx="2" class="window"/>
+    <rect x="78" y="98" width="22" height="28" rx="2" class="window"/>
+    <rect x="60" y="134" width="25" height="32" fill="#3F2318"/>
+  </g>
+  <path d="M0 784 Q 270 735 530 792 T 1040 786 T 1600 750 L1600 1000 L0 1000Z" fill="url(#snowHill)"/>
+  <path d="M0 904 Q 250 852 520 916 T 1050 902 T 1600 870 L1600 1000 L0 1000Z" fill="#F5FCFF"/>
+  <g transform="translate(1370 786)">
+    <use href="#giftBox" transform="translate(0 15) scale(.95)"/>
+    <use href="#giftBox" transform="translate(83 -8) scale(.72)"/>
+    <use href="#giftBox" transform="translate(-44 48) scale(.62)"/>
+    <g transform="translate(150 22)">
+      <rect x="0" y="28" width="64" height="62" rx="4" fill="url(#giftTeal)"/>
+      <rect x="-3" y="24" width="70" height="16" rx="3" fill="#23A8A0"/>
+      <rect x="27" y="24" width="10" height="66" fill="url(#giftGold)"/>
+      <path d="M32 28 C20 8 6 14 16 25 C22 31 28 29 32 28Z" fill="url(#giftGold)"/>
+      <path d="M32 28 C44 8 58 14 48 25 C42 31 36 29 32 28Z" fill="url(#giftGold)"/>
+      <path d="M0 26 Q20 14 40 24 Q55 14 67 26 L64 39 L3 39Z" fill="#FFFFFF" opacity=".8"/>
+    </g>
+  </g>
+  <g transform="translate(34 778)">
+    <circle cx="46" cy="96" r="120" fill="url(#lampGlow)"/>
+    <rect x="32" y="50" width="28" height="10" rx="5" fill="#6C3D1F"/>
+    <path d="M36 60 H56 L59 120 H33Z" fill="#F7E8B7" opacity=".82"/>
+    <rect x="27" y="48" width="38" height="7" rx="3" fill="#7D4C2B"/>
+    <rect x="28" y="119" width="36" height="12" rx="3" fill="#5A331D"/>
+    <path d="M38 60 L35 119 M54 60 L57 119" stroke="#A9743E" stroke-width="2.5"/>
+    <rect x="42" y="69" width="8" height="35" rx="4" fill="#FFDA7D"/>
+    <path d="M54 50 Q100 30 104 70" fill="none" stroke="#7E4E2C" stroke-width="4" stroke-linecap="round"/>
+    <rect x="44" y="132" width="34" height="8" rx="4" fill="#FFFFFF" opacity=".85"/>
+  </g>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="stage">
+  
+<header class="winter-header">
+  <div class="logo-sign" aria-label="Петерсон, 4 класс">
+    <div class="tri"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L37 34 H3Z" fill="none" stroke="#FFF1D4" stroke-width="3" stroke-linejoin="round"/><path d="M20 14 L29 30 H11Z" fill="#FFE3A8" opacity=".85"/></svg></div>
+    <div><b>Петерсон</b><span>4 класс</span></div>
+  </div>
+  <div class="title-wrap">
+    <h1>Математика</h1>
+    <div class="ribbon">Тренажёр по учебнику Л. Г. Петерсон · 4 класс</div>
+  </div>
+  <div class="controls">
+    <button class="glass-btn" id="helpBtn" title="Как играть" aria-label="Как играть">?</button>
+    <button class="glass-btn" id="homeBtn" title="На главную" aria-label="На главную">🏠</button>
+    <button class="glass-btn" id="soundBtn" title="Звук" aria-label="Звук">🔊</button>
+    <button class="glass-btn" id="fullscreenBtn" title="Во весь экран" aria-label="Во весь экран">⛶</button>
+  </div>
+</header>
+
+  <div class="content">
+    <aside class="mascot-col">
+      <div class="speech" id="speechText">Привет! Я Снеговик-математик. Выбирай маршрут и собирай звёзды!</div>
+      <div class="snowman-wrap">
+        <svg viewBox="0 0 360 520" role="img" aria-label="Снеговик">
+          <defs>
+            <radialGradient id="snowBody" cx="36%" cy="24%" r="86%">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F4FCFF"/><stop offset="1" stop-color="#B9D9ED"/>
+            </radialGradient>
+            <linearGradient id="snowShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E1F4FF" stop-opacity=".2"/><stop offset="1" stop-color="#92BFDE" stop-opacity=".55"/>
+            </linearGradient>
+            <linearGradient id="hatRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E83851"/><stop offset="1" stop-color="#A30E2A"/>
+            </linearGradient>
+            <linearGradient id="scarfRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#EE3C54"/><stop offset="1" stop-color="#A4102A"/>
+            </linearGradient>
+            <linearGradient id="carrot" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFB43D"/><stop offset="1" stop-color="#E36A10"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="180" cy="500" rx="128" ry="20" fill="#02152E" opacity=".38"/>
+          <g fill="none" stroke="#6A442A" stroke-width="7" stroke-linecap="round">
+            <path d="M98 281 Q62 248 32 219"/><path d="M30 218 l-17 -15 M30 218 l-20 5"/>
+            <path d="M263 280 Q302 240 334 207"/><path d="M334 207 l16 -18 M334 207 l20 1"/>
+          </g>
+          <g fill="none" stroke="#2B5D9F" stroke-width="8" opacity=".82">
+            <circle cx="180" cy="374" r="122"/>
+            <circle cx="180" cy="268" r="93"/>
+            <circle cx="180" cy="155" r="83"/>
+          </g>
+          <circle cx="180" cy="374" r="122" fill="url(#snowBody)"/>
+          <circle cx="180" cy="374" r="122" fill="url(#snowShade)"/>
+          <circle cx="180" cy="268" r="93" fill="url(#snowBody)"/>
+          <circle cx="180" cy="268" r="93" fill="url(#snowShade)" opacity=".6"/>
+          <circle cx="180" cy="155" r="83" fill="url(#snowBody)"/>
+          <circle cx="180" cy="155" r="83" fill="url(#snowShade)" opacity=".45"/>
+          <g fill="#FFFFFF" opacity=".34">
+            <ellipse cx="124" cy="324" rx="24" ry="48" transform="rotate(-22 124 324)"/>
+            <ellipse cx="138" cy="231" rx="16" ry="31" transform="rotate(-22 138 231)"/>
+            <ellipse cx="143" cy="127" rx="13" ry="24" transform="rotate(-25 143 127)"/>
+          </g>
+          <path d="M110 207 Q180 236 250 204 L258 231 Q180 260 101 230 Z" fill="url(#scarfRed)"/>
+          <path d="M120 222 Q114 281 124 321 L151 321 Q142 273 151 228 Z" fill="url(#scarfRed)"/>
+          <path d="M124 318 l2 20 M134 318 l2 20 M144 318 l2 20" stroke="#F9DFE6" stroke-width="2.2" opacity=".8"/>
+          <circle cx="141" cy="234" r="3" fill="#fff" opacity=".8"/><circle cx="207" cy="243" r="2.6" fill="#fff" opacity=".7"/>
+          <path d="M125 80 Q140 16 171 8 Q205 16 230 80Z" fill="url(#hatRed)"/>
+          <path d="M131 73 Q160 98 212 78" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>
+          <path d="M148 55 l10 -9 l10 9 M171 43 l9 -8 l9 8" fill="none" stroke="#FFE7B6" stroke-width="2" opacity=".8"/>
+          <rect x="110" y="70" width="139" height="28" rx="14" fill="#FFF8F9" stroke="#EAD5DC" stroke-width="3"/>
+          <circle cx="174" cy="10" r="20" fill="#FFFFFF"/><circle cx="170" cy="6" r="10" fill="#F4FCFF" opacity=".8"/>
+          <path d="M180 30 L185 42 L199 44 L188 54 L190 69 L180 61 L170 69 L172 54 L161 44 L175 42 Z" fill="#FFE15A" stroke="#D18E00" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M180 37 L183 45 L191 46 L185 52 L187 60 L180 56 L173 60 L175 52 L169 46 L177 45 Z" fill="#FFF6BD" opacity=".55"/>
+          <circle cx="151" cy="151" r="9" fill="#1D2E48"/><circle cx="210" cy="151" r="9" fill="#1D2E48"/>
+          <circle cx="154" cy="147" r="3" fill="#fff"/><circle cx="213" cy="147" r="3" fill="#fff"/>
+          <circle cx="128" cy="179" r="11" fill="#FF6F96" opacity=".52"/><circle cx="232" cy="179" r="11" fill="#FF6F96" opacity=".52"/>
+          <path d="M180 160 L237 177 L180 186 Z" fill="url(#carrot)"/>
+          <path d="M196 168 L232 177" stroke="#FFD28C" stroke-width="2.5" opacity=".7"/>
+          <path d="M150 193 Q180 222 212 193" fill="none" stroke="#1D2E48" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="180" cy="321" r="9" fill="#1D2E48"/><circle cx="180" cy="382" r="9" fill="#1D2E48"/><circle cx="180" cy="442" r="9" fill="#1D2E48"/>
+        </svg>
+      </div>
+      
+      <div class="clipboard" aria-hidden="true">
+        <div class="board">
+          <div class="paper">
+            <div class="clip-title">Наш маршрут:</div>
+            <ul>
+              <li class="clip-item" data-clip="fractions"><span class="chk">✓</span>Дроби</li>
+              <li class="clip-item" data-clip="numbers"><span class="chk">✓</span>Числа и уравнения</li>
+              <li class="clip-item" data-clip="motion"><span class="chk">✓</span>Движение и данные</li>
+              <li class="clip-item" data-clip="space"><span class="chk">✓</span>Геометрия и координаты</li>
+              <li class="clip-item" data-clip="logic"><span class="chk">✓</span>Логика</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+    <main class="ice-frame">
+      <div class="screens">
+
+    <section class="screen on" id="s-home">
+    <div class="winter-home-head">
+      <div>
+        <span class="eyebrow">математика · 4 класс · 9 маршрутов</span>
+        <h2>Выбери испытание</h2>
+        <p>Дроби, многозначные числа, уравнения, движение, геометрия, координаты, диаграммы и логика. В каждом маршруте — 5 заданий, в большом испытании — 8.</p>
+      </div>
+    </div>
+
+    <div class="chapters modes" id="modeCards"></div>
+
+    <div class="sort-cta" id="mixCta">
+      <div class="sort-cta-ico">🏆</div>
+      <div class="sort-cta-copy">
+        <span class="sort-kicker">большое испытание</span>
+        <h3>Большое испытание</h3>
+        <p>8 заданий из разных тем: дроби, числа, движение, геометрия, координаты, диаграммы и логика. Проверь себя!</p>
+        <div class="sort-signs">
+          <span class="sg green">8 заданий</span>
+          <span class="sg orange">все темы</span>
+          <span class="sg blue">3 звезды</span>
+          <span class="sg violet">без подсказок</span>
+        </div>
+      </div>
+      <div class="sort-cta-side">
+        <div class="sort-cta-stars" id="mixStars"></div>
+        <button class="btn btn-orange" id="mixStartBtn">Начать испытание →</button>
+      </div>
+    </div>
+
+    <div class="winter-home-actions">
+      <button class="btn-start" id="randomBtn"><span class="play">🎲</span> Случайный маршрут</button>
+      <button class="reset" id="resetBtn">Сбросить прогресс</button>
+    </div>
+    <div class="footnote">Составлено по темам учебника «Математика. 4 класс» Л. Г. Петерсон (в 3 частях) и рабочей тетради.</div>
+  </section>
+
+  <!-- ИГРА -->
+  <section class="screen" id="s-game">
+    <div class="game-top">
+      <button class="back" id="gameBack">←</button>
+      <div class="gbar"><i id="gameBar"></i></div>
+      <div class="gcount" id="gameCount">1 / 5</div>
+      <div class="score-pill">⭐ <span id="gameScore">0</span></div>
+    </div>
+
+    <div class="task-card card">
+      <div class="task-head">
+        <div>
+          <div class="task-kicker"><span id="taskKicker">Задание 1 из 5</span><span class="task-tag" id="taskTopic">Тема</span></div>
+          <h2 id="taskPrompt">Выполни задание.</h2>
+        </div>
+        <div class="task-help" id="taskHelp">Выбери один из вариантов.</div>
+      </div>
+
+      <div class="task-visual" id="taskVisual"></div>
+      <div class="answer-area" id="answerArea"></div>
+
+      <div class="task-actions">
+        <button class="btn btn-accent" id="checkBtn" disabled>Проверить</button>
+        <button class="btn btn-ghost" id="resetTaskBtn">Очистить</button>
+      </div>
+      <div class="feedback" id="feedback" hidden></div>
+      <div class="next-row" id="nextRow" hidden><button class="btn btn-primary" id="nextBtn">Дальше →</button></div>
+    </div>
+  </section>
+
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section class="screen" id="s-result">
+    <div class="result card">
+      <div class="greet">испытание завершено</div>
+      <div class="result-mascot" id="resMascot"></div>
+      <div class="stars" id="resStars"></div>
+      <h2 id="resTitle">Отлично!</h2>
+      <div class="score" id="resScore"></div>
+      <div class="msg" id="resMsg"></div>
+      <div class="result-actions">
+        <button class="btn btn-accent" id="againBtn">Ещё раз</button>
+        <button class="btn btn-ghost" id="otherBtn">К маршрутам</button>
+        <button class="btn btn-ghost" data-go="home">На главную</button>
+      </div>
+    </div>
+  </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="help-modal" id="helpModal" hidden>
+  <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button class="help-x" id="helpClose" aria-label="Закрыть">×</button>
+    <h2 id="helpTitle">Как играть</h2>
+    <p>Выбери один из девяти маршрутов. В каждом — 5 заданий, а в большом испытании — 8.</p>
+    <ul>
+      <li>Выбирай вариант, вписывай число или координаты, заполняй числитель и знаменатель либо отмечай точку на луче и координатной плоскости.</li>
+      <li>После проверки ты увидишь правильный ответ и короткое объяснение.</li>
+      <li>Дроби записывай в два поля: числитель — сверху, знаменатель — снизу.</li>
+      <li>За испытание можно получить до трёх звёзд; лучший результат сохраняется в браузере.</li>
+    </ul>
+    <button class="btn btn-primary" id="helpOk">Понятно!</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Математика. 4 класс. Тренажёр по учебнику Л. Г. Петерсон.
+   Всё содержимое страницы автономно: задания, проверка,
+   объяснения, звёзды и сохранение прогресса.
+   ============================================================ */
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+const fmtN=n=>Number(n).toLocaleString('ru-RU');
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const r=a%b;a=b;b=r;}return a||1;};
+const simp=(n,d)=>{const g=gcd(n,d);return [n/g,d/g];};
+function plural(n,one,few,many){
+  const n10=n%10,n100=n%100;
+  if(n10===1&&n100!==11)return one;
+  if(n10>=2&&n10<=4&&(n100<10||n100>=20))return few;
+  return many;
+}
+
+/* ---------- дроби: только с горизонтальной чертой ---------- */
+function frac(n,d){
+  n=Math.round(n);d=Math.round(d);
+  return `<span class="q-frac"><span class="q-num">${n}</span><span class="q-den">${d}</span></span>`;
+}
+function mixed(w,n,d){
+  w=Math.round(w);n=Math.round(n);d=Math.round(d);
+  if(n===0)return `<span class="q-whole">${w}</span>`;
+  if(w===0)return frac(n,d);
+  return `<span class="q-mixed"><span class="q-whole">${w}</span>${frac(n,d)}</span>`;
+}
+function fracDisplay(n,d){
+  n=Math.round(n);d=Math.round(d);
+  if(n===0)return '0';
+  if(d===1)return String(n);
+  if(n===d)return '1';
+  return frac(n,d);
+}
+function valueOfMixed(w,n,d){return w+n/d;}
+
+/* ---------- звёзды и звук ---------- */
+const starsMini=n=>Array.from({length:3},(_,i)=>`<span class="${i<n?'':'empty'}">★</span>`).join('');
+const starsHTML=n=>Array.from({length:3},(_,i)=>`<span class="${i<n?'on':'off'}">★</span>`).join('');
+let audioCtx=null,soundOn=true;
+function beep(freq=520,dur=.09,type='sine',vol=.05,delay=0){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const t0=audioCtx.currentTime+delay;
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur+.02);
+  }catch(e){}
+}
+const sndOk=()=>{beep(660,.09,'sine',.06);beep(880,.11,'sine',.05,.08);};
+const sndNo=()=>beep(220,.16,'triangle',.05);
+const sndClick=()=>beep(420,.05,'sine',.03);
+
+/* ---------- модели для картинок ---------- */
+function polar(cx,cy,r,deg){
+  const a=deg*Math.PI/180;
+  return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)};
+}
+function barVisual(parts,shaded,color){
+  return `<div class="bar-model" role="img" aria-label="Полоса из равных частей">
+    ${Array.from({length:parts},(_,i)=>`<i class="${i<shaded?'on':''}" style="--fc:${color}"></i>`).join('')}
+  </div>`;
+}
+function pieVisual(parts,shaded,color){
+  const cx=100,cy=100,r=84;let s='';
+  for(let i=0;i<parts;i++){
+    const a0=-90+i*360/parts,a1=-90+(i+1)*360/parts;
+    const p0=polar(cx,cy,r,a0),p1=polar(cx,cy,r,a1);
+    const large=(a1-a0)>180?1:0;
+    s+=`<path d="M ${cx} ${cy} L ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Z" fill="${i<shaded?color:'#F2FBFF'}" stroke="#FFFFFF" stroke-width="3"/>`;
+  }
+  return `<svg viewBox="0 0 200 200" width="228" height="228" class="pie-svg" role="img" aria-label="Круг разделён на равные части"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#B8E3F8" stroke-width="4"/>${s}</svg>`;
+}
+function fractionVisual(parts,shaded,color){
+  return Math.random()<.45?pieVisual(parts,shaded,color):barVisual(parts,shaded,color);
+}
+function compareBars(n1,d1,n2,d2){
+  return `<div class="compare-bars">
+    <div class="compare-row">${barVisual(d1,n1,'#FF9BB9')}<div class="compare-label">${frac(n1,d1)}</div></div>
+    <div class="compare-row">${barVisual(d2,n2,'#74D8FF')}<div class="compare-label">${frac(n2,d2)}</div></div>
+  </div>`;
+}
+function rayVisual(ticks,opt={}){
+  const a=3,b=97;let s='';
+  for(let i=0;i<=ticks;i++){
+    const left=(a+(i/ticks)*(b-a)).toFixed(3);
+    const label=i===0?'0':i===ticks?'1':'';
+    const inner=`<span class="ray-knob"></span>${label?`<span class="ray-lab">${label}</span>`:''}`;
+    s+=opt.clickable
+      ?`<button type="button" class="ray-tick" data-tick="${i}" style="left:${left}%" aria-label="Деление ${i}">${inner}</button>`
+      :`<span class="ray-tick" style="left:${left}%">${inner}</span>`;
+  }
+  let marks='';
+  (opt.marks||[]).forEach(m=>{
+    const left=(a+(m.tick/ticks)*(b-a)).toFixed(3);
+    marks+=`<div class="ray-marker" style="left:${left}%"><span class="pin-label">${m.label}</span><span class="pin"></span></div>`;
+  });
+  return `<div class="ray-plot"><div class="ray-line"></div>${s}${marks}</div>`;
+}
+function planeVisual(opt={}){
+  const max=opt.max||5,margin=46,step=54;const side=margin*2+max*step;
+  const X=x=>margin+x*step,Y=y=>side-margin-y*step;
+  let g='';
+  for(let i=0;i<=max;i++){
+    g+=`<line class="grid-line" x1="${margin}" y1="${Y(i)}" x2="${margin+max*step}" y2="${Y(i)}"/>`;
+    g+=`<line class="grid-line" x1="${X(i)}" y1="${margin}" x2="${X(i)}" y2="${side-margin}"/>`;
+  }
+  let labels=`<text x="${margin-22}" y="${Y(0)+5}" text-anchor="end" font-size="14">0</text>`;
+  for(let i=1;i<=max;i++){
+    labels+=`<text x="${X(i)}" y="${side-margin+25}" text-anchor="middle" font-size="14">${i}</text>`;
+    labels+=`<text x="${margin-22}" y="${Y(i)+5}" text-anchor="end" font-size="14">${i}</text>`;
+  }
+  const ax=`<line class="axis-line" x1="${margin}" y1="${Y(0)}" x2="${margin+max*step+15}" y2="${Y(0)}"/>`+
+    `<line class="axis-line" x1="${margin}" y1="${Y(0)}" x2="${margin}" y2="${margin-15}"/>`+
+    `<polygon points="${margin+max*step+15},${Y(0)} ${margin+max*step+3},${Y(0)-6} ${margin+max*step+3},${Y(0)+6}" fill="#0B4A91"/>`+
+    `<polygon points="${margin},${margin-15} ${margin-6},${margin-3} ${margin+6},${margin-3}" fill="#0B4A91"/>`+
+    `<text x="${margin+max*step+20}" y="${Y(0)+22}" font-size="18" font-style="italic">x</text>`+
+    `<text x="${margin-18}" y="${margin-20}" font-size="18" font-style="italic">y</text>`;
+  let pts='';
+  (opt.points||[]).forEach(p=>{
+    pts+=`<circle class="plane-point" cx="${X(p.x)}" cy="${Y(p.y)}" r="8"/>`+
+      `<text class="point-label" x="${X(p.x)+13}" y="${Y(p.y)-11}">${p.label||''}</text>`;
+  });
+  let hits='';
+  if(opt.clickable){
+    for(let y=max;y>=0;y--)for(let x=0;x<=max;x++){
+      hits+=`<circle class="plane-hit" data-gx="${x}" data-gy="${y}" cx="${X(x)}" cy="${Y(y)}" r="14" tabindex="0" aria-label="Точка ${x} ${y}"/>`;
+    }
+  }
+  return `<svg class="plane-svg" viewBox="0 0 ${side} ${side}" role="img" aria-label="Координатная плоскость">${g}${ax}${labels}${pts}${hits}</svg>`;
+}
+function chartVisual(labels,values,colors){
+  const W=620,H=320,ml=52,mr=22,mt=24,mb=58;
+  const top=Math.max(5,Math.ceil(Math.max(...values)/5)*5);
+  const step=top/5,plotW=W-ml-mr,plotH=H-mt-mb;
+  let s='';
+  for(let i=0;i<=5;i++){
+    const y=mt+plotH-i*plotH/5;
+    s+=`<line x1="${ml}" y1="${y}" x2="${W-mr}" y2="${y}" stroke="#CBE9F8" stroke-width="1.2"/>`;
+    s+=`<text class="axis-mark" x="${ml-10}" y="${y+5}" text-anchor="end">${i*step}</text>`;
+  }
+  const slot=plotW/labels.length,barW=slot*.52;
+  labels.forEach((lab,i)=>{
+    const val=values[i];
+    const h=(val/top)*plotH,y=mt+plotH-h;
+    const x=ml+slot*i+(slot-barW)/2;
+    const col=colors[i%colors.length];
+    s+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="9" fill="${col}" filter="drop-shadow(0 4px 2px rgba(0,30,80,.18))"/>`;
+    s+=`<rect x="${x+5}" y="${y+5}" width="${Math.max(6,barW*.22)}" height="${Math.max(4,h-12)}" rx="4" fill="rgba(255,255,255,.28)"/>`;
+    s+=`<text class="bar-label" x="${x+barW/2}" y="${mt+plotH+24}" text-anchor="middle">${lab}</text>`;
+  });
+  s+=`<line x1="${ml}" y1="${mt+plotH}" x2="${W-mr}" y2="${mt+plotH}" stroke="#0B4A91" stroke-width="3"/>`;
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Столбчатая диаграмма">${s}</svg>`;
+}
+function angleVisual(deg,opt={}){
+  const W=340,H=230,vx=58,vy=182,len=225,r=46;
+  const x2=vx+len*Math.cos(deg*Math.PI/180),y2=vy-len*Math.sin(deg*Math.PI/180);
+  const ax=vx+r*Math.cos(deg*Math.PI/180),ay=vy-r*Math.sin(deg*Math.PI/180);
+  const arc=deg===180?`M ${vx+r} ${vy} A ${r} ${r} 0 0 0 ${vx-r} ${vy}`:`M ${vx+r} ${vy} A ${r} ${r} 0 0 0 ${ax.toFixed(2)} ${ay.toFixed(2)}`;
+  const label=opt.showDeg?`<text x="${vx+62}" y="${vy-qa(deg)*14-8}" text-anchor="middle" font-size="19">${deg}°</text>`:'<text x="'+(vx+64)+'" y="'+(vy-qa(deg)*12-10)+'" text-anchor="middle" font-size="24">?</text>';
+  let sq='';
+  if(deg===90)sq=`<path d="M ${vx+24} ${vy} L ${vx+24} ${vy-24} L ${vx} ${vy-24}" fill="none" stroke="#E53157" stroke-width="3"/>`;
+  return `<svg class="angle-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Угол"><circle cx="${vx}" cy="${vy}" r="8" fill="#0B4A91"/><path class="angle-ray" d="M ${vx} ${vy} L ${vx+len} ${vy}"/><path class="angle-ray" d="M ${vx} ${vy} L ${x2.toFixed(2)} ${y2.toFixed(2)}"/><path class="angle-arc" d="${arc}"/>${sq}${label}</svg>`;
+}
+function qa(deg){return Math.abs(deg-90)<1?1:Math.abs(deg-45)<1?.7:Math.abs(deg-135)<1?.7:Math.abs(deg-30)<1?.5:1.1;}
+function rectVisual(w,h,unit,opt={}){
+  const W=400,H=270,scale=Math.min(300/w,170/h);const pw=w*scale,ph=h*scale;
+  const x=(W-pw)/2,y=(H-ph)/2+10;
+  const topLabel=opt.top||`${w} ${unit}`,leftLabel=opt.left||`${h} ${unit}`;
+  return `<svg class="geom-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Прямоугольник"><rect class="shape" x="${x}" y="${y}" width="${pw}" height="${ph}" rx="4"/>`+
+    `<text x="${x+pw/2}" y="${y-12}" text-anchor="middle">${topLabel}</text>`+
+    `<text x="${x-12}" y="${y+ph/2}" text-anchor="end">${leftLabel}</text>`+
+    `${opt.inside?`<text x="${x+pw/2}" y="${y+ph/2+8}" text-anchor="middle" font-size="22">${opt.inside}</text>`:''}</svg>`;
+}
+function triangleVisual(a,b,unit){
+  const W=400,H=280,scale=Math.min(290/a,180/b);const aw=a*scale,bh=b*scale;
+  const x=70,y=H-48;
+  return `<svg class="geom-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Прямоугольный треугольник"><path class="shape" d="M ${x} ${y} L ${x+aw} ${y} L ${x} ${y-bh} Z"/><path d="M ${x+22} ${y} L ${x+22} ${y-22} L ${x} ${y-22}" fill="none" stroke="#E53157" stroke-width="3"/><text x="${x+aw/2}" y="${y+28}" text-anchor="middle">${a} ${unit}</text><text x="${x-12}" y="${y-bh/2}" text-anchor="end">${b} ${unit}</text></svg>`;
+}
+function cuboidVisual(a,b,c,unit){
+  const W=440,H=340;
+  const sc=Math.min(48,(W-170)/(a+b*.48),(H-110)/(c+b*.36));
+  const dx=b*sc*.48,dy=b*sc*.36,pw=a*sc,ph=c*sc,ox=70,oy=H-70;
+  const x1=ox,y1=oy,x2=ox+pw,y2=oy-ph;
+  const top=`${x1},${y2} ${x2},${y2} ${x2+dx},${y2-dy} ${x1+dx},${y2-dy}`;
+  const right=`${x2},${y1} ${x2},${y2} ${x2+dx},${y2-dy} ${x2+dx},${y1-dy}`;
+  return `<svg class="geom-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Прямоугольный параллелепипед"><polygon points="${top}" fill="#D8F7FF" stroke="#0B4A91" stroke-width="4"/><polygon points="${right}" fill="#FFD75E" stroke="#0B4A91" stroke-width="4"/><rect class="shape" x="${x1}" y="${y2}" width="${pw}" height="${ph}" rx="3"/>`+
+    `<text x="${x1+pw/2}" y="${y1+28}" text-anchor="middle">${a} ${unit}</text>`+
+    `<text x="${x2+dx/2+18}" y="${y2-dy/2-8}" text-anchor="middle">${b} ${unit}</text>`+
+    `<text x="${x1-14}" y="${y2+ph/2}" text-anchor="end">${c} ${unit}</text></svg>`;
+}
+function gridShapeVisual(cells,color='#7BD8FF'){
+  const xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]);const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=48,W=(maxx-minx+1)*sc+40,H=(maxy-miny+1)*sc+40;
+  const X=x=>20+(x-minx)*sc,Y=y=>H-20-(y-miny)*sc;
+  let s='';
+  cells.forEach(([x,y])=>{s+=`<rect x="${X(x)}" y="${Y(y)-sc}" width="${sc}" height="${sc}" fill="${color}" stroke="#0B4A91" stroke-width="4" rx="3" filter="drop-shadow(0 4px 3px rgba(0,30,80,.12))"/>`;});
+  return `<svg class="geom-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Фигура из квадратов">${s}</svg>`;
+}
+function thermometerVisual(temp){
+  const W=210,H=380,tubeX=78,tubeW=34,top=28,bot=300,bulb={x:95,y:330,r:29};
+  const y=bot-(temp/100)*(bot-top);
+  let scale='';
+  for(let i=0;i<=100;i+=10){
+    const yy=bot-(i/100)*(bot-top);
+    const major=i%20===0;
+    scale+=`<line x1="${tubeX+tubeW+8}" y1="${yy}" x2="${tubeX+tubeW+(major?35:25)}" y2="${yy}" stroke="#0B4A91" stroke-width="${major?3:2}"/>`;
+    if(major)scale+=`<text x="${tubeX+tubeW+43}" y="${yy+5}" font-size="15">${i}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="210" height="380" class="thermo-svg" role="img" aria-label="Термометр"><rect x="${tubeX}" y="${top}" width="${tubeW}" height="${bot-top+20}" rx="${tubeW/2}" fill="#F9FDFF" stroke="#0B4A91" stroke-width="5"/><circle cx="${bulb.x}" cy="${bulb.y}" r="${bulb.r}" fill="#F9FDFF" stroke="#0B4A91" stroke-width="5"/><rect x="${tubeX+8}" y="${y}" width="${tubeW-16}" height="${bot-y}" rx="8" fill="#E83750"/><circle cx="${bulb.x}" cy="${bulb.y}" r="21" fill="#E83750"/><circle cx="${bulb.x-7}" cy="${bulb.y-8}" r="6" fill="rgba(255,255,255,.45)"/>${scale}<text x="${tubeX+tubeW+44}" y="${top-4}" font-size="17">°C</text></svg>`;
+}
+function motionVisual(kind,a='🚗',b='🚌',tags=[]){
+  let left='',right='';
+  if(kind==='toward'){left=`${a} <span class="motion-arrow">→</span>`;right=`<span class="motion-arrow">←</span> ${b}`;}
+  else if(kind==='apart'){left=`<span class="motion-arrow">←</span> ${a}`;right=`${b} <span class="motion-arrow">→</span>`;}
+  else if(kind==='catch'){left=`${a} <span class="motion-arrow">→</span>`;right=`${b} <span class="motion-arrow">→</span>`;}
+  else {left=a;right='';}
+  return `<div class="motion-scene"><div class="motion-track">${left}${right}</div><div class="motion-road"></div><div class="motion-tags">${tags.map(t=>`<span class="motion-tag">${t}</span>`).join('')}</div></div>`;
+}
+function sequenceVisual(items){
+  return `<div class="sequence-row">${items.map(x=>`<span class="seq-chip ${x==='?'?'question':''}">${x}</span>`).join('')}</div>`;
+}
+function magicGridVisual(rows,blank){
+  let s='';
+  rows.forEach((row,ri)=>row.forEach((v,ci)=>{
+    s+=`<div class="magic-cell ${ri===blank[0]&&ci===blank[1]?'blank':''}">${ri===blank[0]&&ci===blank[1]?'?':v}</div>`;
+  }));
+  return `<div class="magic-grid" role="img" aria-label="Магический квадрат">${s}</div>`;
+}
+function box(html){return `<div class="visual-box">${html}</div>`;}
+
+/* ---------- конструкторы заданий ---------- */
+function mkChoice(prompt,visual,options,correctIndex,solution){
+  const items=shuffle(options.map((html,i)=>({html,ok:i===correctIndex})));
+  return {type:'choice',prompt,visual:visual||'',options:items.map(o=>o.html),correct:items.findIndex(o=>o.ok),answerHTML:options[correctIndex],solution:solution||'',unit:''};
+}
+function mkChoiceValues(prompt,visual,correctHTML,correctValue,wrongs,solution){
+  const chosen=[{html:correctHTML,value:correctValue,ok:true}];
+  for(const w of shuffle(wrongs)){
+    if(chosen.length>=4)break;
+    if(!chosen.some(o=>Math.abs(o.value-w.value)<1e-9))chosen.push({html:w.html,value:w.value,ok:false});
+  }
+  const items=shuffle(chosen);
+  return {type:'choice',prompt,visual:visual||'',options:items.map(o=>o.html),correct:items.findIndex(o=>o.ok),answerHTML:correctHTML,solution:solution||'',unit:''};
+}
+function mkInput(prompt,visual,correct,opt={}){
+  return {type:'input',prompt,visual:visual||opt.visual||'',correct:Number(correct),answerHTML:opt.answerHTML!==undefined?opt.answerHTML:String(correct),unit:opt.unit||'',solution:opt.solution||''};
+}
+function mkFraction(prompt,visual,num,den,solution,opt={}){
+  const [n,d]=opt.keep?[num,den]:simp(num,den);
+  return {type:'fraction',prompt,visual:visual||'',correctNum:n,correctDen:d,answerHTML:fracDisplay(n,d),unit:opt.unit||'',solution:solution||''};
+}
+function mkCoords(prompt,visual,x,y,solution){
+  return {type:'coords',prompt,visual:visual||'',correctX:x,correctY:y,answerHTML:`(${x}; ${y})`,unit:'',solution:solution||''};
+}
+function mkRay(prompt,ticks,tickNum,visual,solution){
+  return {type:'ray',prompt,visual:visual||'',ticks,correctTick:tickNum,answerHTML:fracDisplay(tickNum,ticks),unit:'',solution:solution||''};
+}
+function mkGrid(prompt,x,y,visual,solution){
+  return {type:'grid',prompt,visual:visual||'',correctX:x,correctY:y,answerHTML:`(${x}; ${y})`,unit:'',solution:solution||''};
+}
+
+/* ============================================================
+   ДОЛИ И ДРОБИ
+   ============================================================ */
+function genShadedFraction(){
+  const parts=pick([2,3,4,5,6,8,10]);
+  const shaded=rnd(1,parts-1);
+  const color=pick(['#FF8FB3','#FFC247','#74D8FF','#9E7BFF','#58D6A3']);
+  return mkFraction('Какая часть фигуры закрашена?',box(fractionVisual(parts,shaded,color)),shaded,parts,
+    `Фигура разделена на ${parts} равных частей, закрашено ${shaded}.`);
+}
+function genCompareFractions(){
+  let d1=pick([3,4,5,6,8,10]),d2=pick([3,4,5,6,8,10]);
+  let n1=rnd(1,d1-1),n2=rnd(1,d2-1);
+  if(d1===d2&&n1===n2)n2=n2===d2-1?1:n2+1;
+  const cmp=n1*d2>n2*d1?1:n1*d2<n2*d1?-1:0;
+  const ci=cmp<0?0:cmp>0?2:1;
+  return mkChoice(`Сравни дроби: ${frac(n1,d1)} и ${frac(n2,d2)}`,
+    box(compareBars(n1,d1,n2,d2)),['&lt;','=','&gt;'],ci,
+    `Сравниваем доли одинаковой длины: ${frac(n1,d1)} ${cmp<0?'меньше':cmp>0?'больше':'равна'} ${frac(n2,d2)}.`);
+}
+function genFractionOfNumber(){
+  const d=pick([2,3,4,5,6,8,10]),n=rnd(1,d-1),k=rnd(2,12)*d,ans=(k/d)*n;
+  return mkInput(`Найди ${frac(n,d)} от числа ${fmtN(k)}.`,'',ans,{
+    solution:`Сначала ${k} : ${d} = ${k/d}, затем ${k/d} · ${n} = ${ans}.`
+  });
+}
+function genNumberByFraction(){
+  const d=pick([2,3,4,5,6,8]),n=rnd(1,d-1),k=rnd(2,12),part=(k*n),base=d*k;
+  return mkInput(`Найди число, если ${frac(n,d)} этого числа равны ${fmtN(part)}.`,'',base,{
+    solution:`Одна часть числа равна ${part} : ${n} = ${part/n}, а всё число — ${part/n} · ${d} = ${base}.`
+  });
+}
+function genMixedConversion(){
+  const d=pick([3,4,5,6,8]),w=rnd(1,3),rem=rnd(1,d-1),num=w*d+rem;
+  if(Math.random()<.5){
+    const correct=mixed(w,rem,d),cv=w+rem/d;
+    const wrongs=[];
+    for(const ww of [w,w+1,w+2])for(let rr=1;rr<d;rr++)wrongs.push({html:mixed(ww,rr,d),value:ww+rr/d});
+    return mkChoiceValues(`Запиши дробь ${frac(num,d)} в виде смешанного числа.`,'',correct,cv,wrongs,
+      `${num} : ${d} = ${w} (остаток ${rem}), поэтому получаем ${mixed(w,rem,d)}.`);
+  }
+  const correct=frac(num,d),cv=num/d;
+  const wrongs=[];
+  for(const nn of [num-1,num+1,num-d,num+d,num-2])if(nn>0)wrongs.push({html:frac(nn,d),value:nn/d});
+  wrongs.push({html:frac(num,d+1),value:num/(d+1)});
+  return mkChoiceValues(`Запиши смешанное число ${mixed(w,rem,d)} в виде неправильной дроби.`,'',correct,cv,wrongs,
+    `${w} · ${d} + ${rem} = ${num}, значит получаем дробь ${frac(num,d)}.`);
+}
+function genAddSubFractions(){
+  const d=pick([3,4,5,6,8,10]);
+  const kind=pick(['add','add','sub','one']);
+  if(kind==='add'){
+    const n1=rnd(1,d-2);
+    const n2=rnd(1,d-1-n1);
+    return mkFraction(`Вычисли: ${frac(n1,d)} + ${frac(n2,d)}.`,'',n1+n2,d,
+      `Знаменатель одинаковый, складываем числители: ${n1} + ${n2} = ${n1+n2}.`);
+  }
+  if(kind==='sub'){
+    let n1=rnd(2,d-1),n2=rnd(1,n1-1);
+    return mkFraction(`Вычисли: ${frac(n1,d)} − ${frac(n2,d)}.`,'',n1-n2,d,
+      `Вычитаем числители: ${n1} − ${n2} = ${n1-n2}, знаменатель остаётся ${d}.`);
+  }
+  const n=rnd(1,d-1);
+  return mkFraction(`Вычисли: 1 − ${frac(n,d)}.`,'',d-n,d,
+    `Единицу запишем как ${frac(d,d)}: ${d} − ${n} = ${d-n}.`);
+}
+function genPercentOfNumber(){
+  const p=pick([1,10,25,50]);
+  let base,ans,explain;
+  if(p===1){base=rnd(2,10)*100;ans=base/100;explain='Один процент — это сотая часть числа.';}
+  else if(p===10){base=rnd(2,30)*10;ans=base/10;explain='Десять процентов — это десятая часть числа.';}
+  else if(p===25){base=rnd(2,25)*4;ans=base/4;explain='Двадцать пять процентов — это четвёртая часть числа.';}
+  else{base=rnd(2,40)*2;ans=base/2;explain='Пятьдесят процентов — это половина числа.';}
+  return mkInput(`Найди ${p}% от числа ${fmtN(base)}.`,'',ans,{solution:explain+` ${base} : 100 · ${p} = ${ans}.`});
+}
+function genPartOfWhole(){
+  const colors=[
+    {thing:'шаров',one:'красные',two:'синие'},
+    {thing:'снежинок',one:'белые',two:'голубые'},
+    {thing:'флажков',one:'большие',two:'маленькие'}
+  ];
+  const c=pick(colors);
+  const a=rnd(3,12),b=rnd(3,12);
+  const askFirst=Math.random()<.5;
+  const n=askFirst?a:b,total=a+b;
+  return mkFraction(`Всего ${a+b} ${c.thing}: ${c.one} — ${a}, ${c.two} — ${b}. Какую часть всех ${c.thing} составляют ${askFirst?c.one:c.two}?`,'',n,total,
+    `Всего частей ${total}; нужных частей ${n}. Получаем ${frac(n,total)}.`);
+}
+function genPartRatio(){
+  const p1=rnd(2,5),p2=pick([2,3,4,5].filter(x=>x!==p1)),k=rnd(2,12),given=p1*k,ans=p2*k;
+  return mkInput(`Для варенья берут ${p1} ${plural(p1,'часть','части','частей')} ягод и ${p2} ${plural(p2,'часть','части','частей')} сахара. Сколько сахара нужно на ${given} г ягод?`,'',ans,{
+    solution:`Одна часть равна ${given} : ${p1} = ${k} г. Сахара нужно ${k} · ${p2} = ${ans} г.`
+  });
+}
+function genDivideAsFraction(){
+  const parts=pick([2,3,4,5]),w=rnd(1,3),rem=rnd(1,parts-1);
+  const items=w*parts+rem;
+  const correct=mixed(w,rem,parts),cv=items/parts;
+  const wrongs=[];
+  for(const ww of [w-1,w,w+1])for(let rr=1;rr<parts;rr++)wrongs.push({html:mixed(ww,rr,parts),value:ww+rr/parts});
+  return mkChoiceValues(`${items} одинаковых пирожков разделили поровну между ${parts} детьми. Сколько пирожков получил каждый?`,'',correct,cv,wrongs,
+    `${items} : ${parts} = ${w} и остаток ${rem}, значит каждый получил ${mixed(w,rem,parts)} пирожка.`);
+}
+
+/* ============================================================
+   ЧИСЛА И ВЫЧИСЛЕНИЯ
+   ============================================================ */
+function genAddSubBig(){
+  const add=Math.random()<.5;let a=rnd(1200,9800),b=rnd(800,9800);if(!add&&b>a)[a,b]=[b,a];
+  const ans=add?a+b:a-b;
+  return mkInput(`Вычисли: ${fmtN(a)} ${add?'+':'−'} ${fmtN(b)}.`,'',ans,{solution:`${fmtN(a)} ${add?'+':'−'} ${fmtN(b)} = ${fmtN(ans)}.`});
+}
+function genMultiplyBig(){
+  const a=rnd(12,99),b=rnd(12,99),ans=a*b;
+  return mkInput(`Вычисли: ${a} · ${b}.`,'',ans,{solution:`${a} · ${b} = ${ans}. Можно умножить по частям: ${a} · ${b%10} + ${a} · ${Math.floor(b/10)*10}.`});
+}
+function genDivideBig(){
+  const q=rnd(12,40),d=rnd(11,25),n=q*d;
+  return mkInput(`Вычисли: ${fmtN(n)} : ${d}.`,'',q,{solution:`${n} : ${d} = ${q}, потому что ${q} · ${d} = ${n}.`});
+}
+function genOrderOps(){
+  const variants=[
+    ()=>{const a=rnd(4,20),b=rnd(2,30),c=rnd(2,9);return {p:`${a} · ${c} + ${b}`,v:a*c+b,e:`Сначала умножение: ${a} · ${c} = ${a*c}, потом прибавляем ${b}.`};},
+    ()=>{const a=rnd(2,20),b=rnd(2,9),c=rnd(2,30);return {p:`${a} + ${b} · ${c}`,v:a+b*c,e:`Сначала умножение: ${b} · ${c} = ${b*c}, потом прибавляем ${a}.`};},
+    ()=>{const a=rnd(2,15),b=rnd(2,20),c=rnd(2,6);return {p:`(${a} + ${b}) · ${c}`,v:(a+b)*c,e:`Сначала действие в скобках: ${a} + ${b} = ${a+b}, затем умножаем на ${c}.`};},
+    ()=>{const a=rnd(15,40),b=rnd(2,9),c=rnd(2,12);return {p:`(${a} − ${b}) · ${c}`,v:(a-b)*c,e:`Сначала вычитание в скобках: ${a} − ${b} = ${a-b}, затем умножаем на ${c}.`};},
+    ()=>{const a=rnd(4,15),b=rnd(2,9),c=rnd(2,Math.min(20,a*b-1));return {p:`${a} · ${b} − ${c}`,v:a*b-c,e:`Сначала умножение: ${a} · ${b} = ${a*b}, затем вычитаем ${c}.`};}
+  ];
+  const x=pick(variants)();
+  return mkInput(`Вычисли: ${x.p}.`,'',x.v,{solution:x.e});
+}
+function genRound(){
+  const n=rnd(12000,99000),k=pick([10,100,1000]);const word=k===10?'десятков':k===100?'сотен':'тысяч';
+  const ans=Math.round(n/k)*k;
+  return mkInput(`Округли число ${fmtN(n)} до ${word}.`,'',ans,{solution:`Ближайшее число, кратное ${k}: ${fmtN(ans)}.`});
+}
+function genCompareNumbers(){
+  let a=rnd(1000,9999),b=rnd(1000,9999);
+  if(Math.random()<.18)b=a;
+  const cmp=a>b?1:a<b?-1:0;
+  return mkChoice(`Сравни числа: ${fmtN(a)} и ${fmtN(b)}.`,'',['&lt;','=','&gt;'],cmp<0?0:cmp>0?2:1,
+    `${fmtN(a)} ${cmp<0?'меньше':cmp>0?'больше':'равно'} ${fmtN(b)}.`);
+}
+function genInequality(){
+  const n=rnd(120,990);
+  return mkInput(`Найди наибольшее натуральное число, которое является решением неравенства x &lt; ${n}.`,'',n-1,{
+    solution:`Натуральные числа меньше ${n} идут до ${n-1}. Значит, наибольшее решение — ${n-1}.`
+  });
+}
+function genPlaceValue(){
+  const n=rnd(1200,98000);const s=String(n);
+  const names={тысяч:3,сотен:2,десятков:1};
+  if(s.length<4)return genPlaceValue();
+  const pos=pick(['тысяч','сотен','десятков']);
+  const idx=s.length-names[pos],digit=Number(s[idx]);
+  return mkInput(`Какая цифра стоит в разряде ${pos} в числе ${fmtN(n)}?`,'',digit,{
+    solution:`В числе ${fmtN(n)} в разряде ${pos} стоит цифра ${digit}.`
+  });
+}
+
+/* ============================================================
+   УРАВНЕНИЯ
+   ============================================================ */
+function genEqAddSub(){
+  const x=rnd(5,90),a=rnd(10,120);const kind=pick(['x+a','a+x','a-x','x-a']);
+  if(kind==='x+a')return mkInput(`Реши уравнение: x + ${a} = ${x+a}.`,'',x,{solution:`x = ${x+a} − ${a} = ${x}.`});
+  if(kind==='a+x')return mkInput(`Реши уравнение: ${a} + x = ${x+a}.`,'',x,{solution:`x = ${x+a} − ${a} = ${x}.`});
+  const big=x+a;
+  if(kind==='a-x')return mkInput(`Реши уравнение: ${big} − x = ${a}.`,'',x,{solution:`x = ${big} − ${a} = ${x}.`});
+  return mkInput(`Реши уравнение: x − ${a} = ${x}.`,'',x+a,{solution:`x = ${x} + ${a} = ${x+a}.`});
+}
+function genEqMul(){
+  const x=rnd(2,20),a=rnd(2,9);
+  return Math.random()<.5
+    ?mkInput(`Реши уравнение: x · ${a} = ${x*a}.`,'',x,{solution:`x = ${x*a} : ${a} = ${x}.`})
+    :mkInput(`Реши уравнение: ${a} · x = ${x*a}.`,'',x,{solution:`x = ${x*a} : ${a} = ${x}.`});
+}
+function genEqDiv(){
+  const x=rnd(2,20),a=rnd(2,9),b=rnd(2,12);
+  return Math.random()<.5
+    ?mkInput(`Реши уравнение: x : ${a} = ${b}.`,'',a*b,{solution:`x = ${b} · ${a} = ${a*b}.`})
+    :mkInput(`Реши уравнение: ${a*b} : x = ${b}.`,'',a,{solution:`x = ${a*b} : ${b} = ${a}.`});
+}
+function genEqParentheses(){
+  const x=rnd(3,20),a=rnd(3,30),b=rnd(2,6);
+  const c=(x+a)*b;
+  return mkInput(`Реши уравнение: (x + ${a}) · ${b} = ${c}.`,'',x,{
+    solution:`Сначала найдём сумму в скобках: ${c} : ${b} = ${x+a}. Затем x = ${x+a} − ${a} = ${x}.`
+  });
+}
+function genEqWord(){
+  const x=rnd(5,30),a=rnd(2,9),b=rnd(2,Math.min(20,x-1));const kind=pick(['more','times','less']);
+  if(kind==='more')return mkInput(`Задумали число, увеличили его на ${a} и получили ${x+a}. Какое число задумали?`,'',x,{solution:`x + ${a} = ${x+a}, значит x = ${x+a} − ${a} = ${x}.`});
+  if(kind==='times')return mkInput(`Задумали число, увеличили его в ${a} раз и получили ${x*a}. Какое число задумали?`,'',x,{solution:`x · ${a} = ${x*a}, значит x = ${x*a} : ${a} = ${x}.`});
+  return mkInput(`Задумали число, уменьшили его на ${b} и получили ${x-b}. Какое число задумали?`,'',x,{solution:`x − ${b} = ${x-b}, значит x = ${x-b} + ${b} = ${x}.`});
+}
+function genEqTwoStep(){
+  const x=rnd(2,20),a=rnd(2,9),b=rnd(4,50),c=a*x+b;
+  return mkInput(`Реши уравнение: ${a} · x + ${b} = ${c}.`,'',x,{
+    solution:`Сначала ${a} · x = ${c} − ${b} = ${c-b}. Затем x = ${c-b} : ${a} = ${x}.`
+  });
+}
+
+/* ============================================================
+   ЗАДАЧИ НА ДВИЖЕНИЕ
+   ============================================================ */
+function genMoveSpeed(){
+  const v=rnd(10,90),t=rnd(2,6),s=v*t;
+  return mkInput(`Автобус проехал ${s} км за ${t} ч. Найди скорость автобуса.`,box(motionVisual('single','🚌','',[`${s} км`,`${t} ч`,`?`])),v,{
+    unit:'км в час',solution:`Скорость = расстояние : время: ${s} : ${t} = ${v} км в час.`
+  });
+}
+function genMoveDistance(){
+  const v=rnd(8,30),t=rnd(2,6),s=v*t;
+  return mkInput(`Велосипедист едет со скоростью ${v} км в час. Какое расстояние он проедет за ${t} ч?`,box(motionVisual('single','🚴','',[`${v} км в час`,`${t} ч`,`?`])),s,{
+    unit:'км',solution:`Расстояние = скорость · время: ${v} · ${t} = ${s} км.`
+  });
+}
+function genMoveTime(){
+  const v=rnd(4,12),t=rnd(2,6),s=v*t;
+  return mkInput(`Турист прошёл ${s} км со скоростью ${v} км в час. Сколько часов он был в пути?`,box(motionVisual('single','🚶','',[`${s} км`,`${v} км в час`,`?`])),t,{
+    unit:'ч',solution:`Время = расстояние : скорость: ${s} : ${v} = ${t} ч.`
+  });
+}
+function genMoveMeeting(){
+  const v1=rnd(30,70),v2=rnd(30,70),t=rnd(2,5),s=(v1+v2)*t;
+  return mkInput(`Два поезда одновременно выехали навстречу друг другу из городов, расстояние между которыми ${s} км. Скорость первого ${v1} км в час, второго ${v2} км в час. Через сколько часов они встретятся?`,
+    box(motionVisual('toward','🚂','🚂',[`${v1} км в час`,`${v2} км в час`,`${s} км`])),t,{
+      unit:'ч',solution:`Скорость сближения: ${v1} + ${v2} = ${v1+v2} км в час. Время: ${s} : ${v1+v2} = ${t} ч.`
+    });
+}
+function genMoveOpposite(){
+  const v1=rnd(10,30),v2=rnd(10,30),t=rnd(2,5),s=(v1+v2)*t;
+  return mkInput(`Два велосипедиста выехали одновременно из одного пункта в противоположных направлениях. Скорость одного ${v1} км в час, другого ${v2} км в час. Какое расстояние будет между ними через ${t} ч?`,
+    box(motionVisual('apart','🚴','🚴',[`${v1} км в час`,`${v2} км в час`,`${t} ч`])),s,{
+      unit:'км',solution:`Скорость удаления: ${v1} + ${v2} = ${v1+v2} км в час. Расстояние: ${v1+v2} · ${t} = ${s} км.`
+    });
+}
+function genMoveCatch(){
+  const v2=rnd(35,55),v1=rnd(v2+10,v2+30);
+  const t=rnd(2,5),s=(v1-v2)*t;
+  return mkInput(`Собака заметила зайца, когда между ними было ${s} м. Скорость собаки ${v1} м в минуту, зайца — ${v2} м в минуту. Через сколько минут собака догонит зайца?`,
+    box(motionVisual('catch','🐕','🐇',[`${v1} м в минуту`,`${v2} м в минуту`,`${s} м`])),t,{
+      unit:'мин',solution:`Скорость сближения: ${v1} − ${v2} = ${v1-v2} м в минуту. Время: ${s} : ${v1-v2} = ${t} мин.`
+    });
+}
+
+/* ============================================================
+   ГЕОМЕТРИЯ: ПЛОЩАДЬ И ОБЪЁМ
+   ============================================================ */
+function genRectArea(){
+  const w=rnd(3,12),h=rnd(3,12),unit=pick(['см','м']),ans=w*h;
+  return mkInput(`Найди площадь прямоугольника со сторонами ${w} ${unit} и ${h} ${unit}.`,box(rectVisual(w,h,unit)),ans,{
+    unit:`${unit}²`,solution:`Площадь = длина · ширина: ${w} · ${h} = ${ans} ${unit}².`
+  });
+}
+function genRectPerimeter(){
+  const w=rnd(3,12),h=rnd(3,12),unit=pick(['см','м']),ans=2*(w+h);
+  return mkInput(`Найди периметр прямоугольника со сторонами ${w} ${unit} и ${h} ${unit}.`,box(rectVisual(w,h,unit)),ans,{
+    unit,
+    solution:`Периметр = (${w} + ${h}) · 2 = ${ans} ${unit}.`
+  });
+}
+function genMissingSide(){
+  const w=rnd(3,12),h=rnd(2,10),unit=pick(['см','м']),area=w*h;
+  return mkInput(`Площадь прямоугольника равна ${area} ${unit}², а одна сторона — ${w} ${unit}. Найди другую сторону.`,
+    box(rectVisual(w,h,unit,{top:`${w} ${unit}`,left:'?',inside:`S = ${area} ${unit}²`})),h,{
+      unit,solution:`Другая сторона = площадь : известная сторона: ${area} : ${w} = ${h} ${unit}.`
+    });
+}
+function genTriangleArea(){
+  let a=rnd(3,12),b=rnd(3,12);if((a*b)%2)b+=1;
+  const unit=pick(['см','м']),ans=a*b/2;
+  return mkInput(`Найди площадь прямоугольного треугольника с катетами ${a} ${unit} и ${b} ${unit}.`,box(triangleVisual(a,b,unit)),ans,{
+    unit:`${unit}²`,solution:`Площадь прямоугольного треугольника — половина площади прямоугольника: ${a} · ${b} : 2 = ${ans} ${unit}².`
+  });
+}
+function genVolumeBox(){
+  const a=rnd(2,6),b=rnd(2,6),c=rnd(2,5),unit=pick(['см','дм']),ans=a*b*c;
+  return mkInput(`Найди объём прямоугольного параллелепипеда: длина ${a} ${unit}, ширина ${b} ${unit}, высота ${c} ${unit}.`,
+    box(cuboidVisual(a,b,c,unit)),ans,{unit:`${unit}³`,solution:`Объём = длина · ширина · высота: ${a} · ${b} · ${c} = ${ans} ${unit}³.`});
+}
+function genGridShape(){
+  const shapes=[
+    [[0,0],[1,0],[2,0],[3,0],[0,1],[0,2]],
+    [[0,0],[1,0],[2,0],[1,1],[1,2],[2,2]],
+    [[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+    [[0,0],[1,0],[2,0],[0,1],[0,2],[1,2],[2,2]],
+    [[0,0],[1,0],[2,0],[2,1],[2,2],[2,3]]
+  ];
+  const cells=pick(shapes);
+  return mkInput('Найди площадь фигуры, если сторона каждого квадрата равна 1 см.',box(gridShapeVisual(cells)),cells.length,{
+    unit:'см²',solution:`Фигура составлена из ${cells.length} квадратов со стороной 1 см, поэтому её площадь равна ${cells.length} см².`
+  });
+}
+
+/* ============================================================
+   ЧИСЛОВОЙ ЛУЧ
+   ============================================================ */
+function genRayMark(){
+  const d=pick([2,3,4,5,6,8]),n=rnd(1,d-1);
+  return mkRay(`Отметь на луче точку с координатой ${frac(n,d)}.`,d,n,box(rayVisual(d,{clickable:true})),
+    `Отрезок от 0 до 1 разделён на ${d} ${plural(d,'часть','части','частей')}. Отсчитываем от нуля ${n} ${plural(n,'шаг','шага','шагов')}.`);
+}
+function genRayRead(){
+  const d=pick([2,3,4,5,6,8]),n=rnd(1,d-1);
+  return mkFraction('Точка A стоит на луче. Запиши её координату.',box(rayVisual(d,{marks:[{tick:n,label:'A'}]})),n,d,
+    `От нуля до точки A — ${n} ${plural(n,'деление','деления','делений')} из ${d}. Значит, координата A равна ${frac(n,d)}.`);
+}
+function genRayDistance(){
+  const d=pick([3,4,5,6,8]);let a=rnd(1,d-1),b=rnd(1,d-1);if(a===b)b=b===d-1?1:b+1;
+  const diff=Math.abs(a-b);
+  return mkFraction('Найди расстояние между точками A и B.',
+    box(rayVisual(d,{marks:[{tick:a,label:'A'},{tick:b,label:'B'}]})),diff,d,
+    `Между A и B — ${diff} ${plural(diff,'деление','деления','делений')} по ${frac(1,d)}, значит расстояние равно ${frac(diff,d)}.`);
+}
+function genRayMove(){
+  const d=pick([3,4,5,6,8]);let n=rnd(1,d-1),k=rnd(1,d-1);
+  const dir=Math.random()<.5?'right':'left';
+  if(dir==='right')n=Math.max(1,Math.min(n,d-k));else n=Math.min(d-1,Math.max(n,k));
+  const target=dir==='right'?n+k:n-k;
+  return mkFraction(`Точка A имеет координату ${frac(n,d)}. Её передвинули на ${frac(k,d)} ${dir==='right'?'вправо':'влево'}. Какую координату заняла точка?`,
+    box(rayVisual(d,{marks:[{tick:n,label:'A'}]})),target,d,
+    `${frac(n,d)} ${dir==='right'?'+':'−'} ${frac(k,d)} = ${frac(target,d)}.`);
+}
+function genRayStep(){
+  const d=pick([3,4,5,6,8]);
+  return mkFraction(`Отрезок от 0 до 1 на луче разделён на равные части. Их ${d}. Чему равна цена одного деления?`,box(rayVisual(d)),1,d,
+    `Цена деления — длина одной части. Таких частей ${d}, поэтому цена деления равна ${frac(1,d)}.`);
+}
+
+/* ============================================================
+   КООРДИНАТЫ НА ПЛОСКОСТИ
+   ============================================================ */
+function genPlaneRead(){
+  const x=rnd(0,5),y=rnd(0,5);
+  return mkCoords('Запиши координаты точки A.',box(planeVisual({points:[{x,y,label:'A'}]})),x,y,
+    `Сначала ищем точку на оси x, потом на оси y. Координаты A(${x}; ${y}).`);
+}
+function genPlaneMark(){
+  const x=rnd(1,5),y=rnd(1,5);
+  return mkGrid(`Отметь точку A(${x}; ${y}) на координатной плоскости.`,x,y,box(planeVisual({clickable:true})),
+    `Точка A(${x}; ${y}): ${x} ${plural(x,'клетка','клетки','клеток')} вправо от начала координат и ${y} ${plural(y,'клетка','клетки','клеток')} вверх.`);
+}
+function genPlaneOnAxis(){
+  const xAxis=Math.random()<.5;
+  const k=rnd(1,5);
+  const x=xAxis?k:0,y=xAxis?0:k;
+  return mkCoords(`Точка A лежит на оси ${xAxis?'x':'y'}. Запиши её координаты.`,box(planeVisual({points:[{x,y,label:'A'}]})),x,y,
+    `Точка на оси ${xAxis?'x имеет ординату 0':'y имеет абсциссу 0'}. Значит, A(${x}; ${y}).`);
+}
+function genPlaneChoose(){
+  const target={x:rnd(0,5),y:rnd(0,5)};
+  const pts=[target];const used=new Set([`${target.x},${target.y}`]);
+  while(pts.length<4){const p={x:rnd(0,5),y:rnd(0,5)};const k=`${p.x},${p.y}`;if(!used.has(k)){used.add(k);pts.push(p);}}
+  const order=shuffle(pts);
+  const labels=['A','B','C','D'];
+  const points=order.map((p,i)=>({...p,label:labels[i]}));
+  const correctLabel=labels[order.indexOf(target)];
+  const options=labels.slice();
+  return mkChoice(`Какая точка имеет координаты (${target.x}; ${target.y})?`,box(planeVisual({points})),options,labels.indexOf(correctLabel),
+    `Ищем ${target.x} по горизонтальной оси и ${target.y} по вертикальной. Это точка ${correctLabel}.`);
+}
+function genPlaneAxisName(){
+  const horizontal=Math.random()<.5;
+  const options=horizontal?['ось абсцисс','ось ординат','ось симметрии','числовой луч']:['ось ординат','ось абсцисс','числовой луч','ось симметрии'];
+  return mkChoice(horizontal?'Как называется горизонтальная ось координат?':'Как называется вертикальная ось координат?',box(planeVisual()),
+    options,0,horizontal?'Горизонтальная ось называется осью абсцисс, её обозначают x.':'Вертикальная ось называется осью ординат, её обозначают y.');
+}
+
+/* ============================================================
+   ШКАЛЫ, УГЛЫ И ДИАГРАММЫ
+   ============================================================ */
+function genBarChart(){
+  const labels=['Звёзды','Флажки','Шарики','Снежинки'];
+  const vals=shuffle([4,8,12,16]);
+  const colors=['#FF8FB3','#FFC247','#74D8FF','#9E7BFF'];
+  const names=labels.slice();
+  const question=pick(['max','diff','total','value']);
+  const visual=box(chartVisual(labels,vals,colors));
+  if(question==='max'){
+    const mx=Math.max(...vals),idx=vals.indexOf(mx);
+    return mkChoice('Ребята делали украшения для ёлки. Каких украшений получилось больше всего?',visual,names,idx,
+      `Самый высокий столбик — у украшений «${names[idx]}». Их ${mx}.`);
+  }
+  if(question==='diff'){
+    let i=rnd(0,3),j=rnd(0,3);while(j===i)j=rnd(0,3);
+    const hi=vals[i]>vals[j]?i:j,lo=hi===i?j:i;
+    return mkInput(`На сколько больше украшений «${names[hi]}», чем «${names[lo]}»?`,visual,vals[hi]-vals[lo],{
+      solution:`«${names[hi]}» — ${vals[hi]}, «${names[lo]}» — ${vals[lo]}. Разница: ${vals[hi]} − ${vals[lo]} = ${vals[hi]-vals[lo]}.`
+    });
+  }
+  if(question==='total'){
+    return mkInput('Сколько всего украшений сделали ребята?',visual,vals.reduce((a,b)=>a+b,0),{
+      solution:`Складываем все столбики: ${vals.join(' + ')} = ${vals.reduce((a,b)=>a+b,0)}.`
+    });
+  }
+  const i=rnd(0,3);
+  return mkInput(`Сколько получилось украшений «${names[i]}»?`,visual,vals[i],{solution:`Столбик «${names[i]}» показывает ${vals[i]}.`});
+}
+function genAngleType(){
+  const deg=pick([20,30,35,45,55,60,75,90,110,125,135,150,170,180]);
+  const type=deg<90?'острый':deg===90?'прямой':deg<180?'тупой':'развёрнутый';
+  return mkChoice('Определи вид угла.',box(angleVisual(deg)),['острый','прямой','тупой','развёрнутый'],['острый','прямой','тупой','развёрнутый'].indexOf(type),
+    type==='острый'?'Острый угол меньше прямого (меньше 90°).':type==='прямой'?'Прямой угол равен 90°.':type==='тупой'?'Тупой угол больше прямого (больше 90°), но меньше развёрнутого.':'Развёрнутый угол равен 180°.');
+}
+function genSupplementary(){
+  const deg=rnd(30,150);
+  return mkInput(`Один из смежных углов равен ${deg}°. Найди величину второго угла.`,box(angleVisual(deg,{showDeg:true})),180-deg,{
+    unit:'°',solution:`Сумма смежных углов равна 180°. Второй угол: 180° − ${deg}° = ${180-deg}°.`
+  });
+}
+function genUnits(){
+  const v=pick([
+    {ask:'Сколько метров в 5 км?',ans:5000,unit:'м',sol:'В 1 км — 1000 м, поэтому 5 · 1000 = 5000 м.'},
+    {ask:'Сколько килограммов в 3 тоннах?',ans:3000,unit:'кг',sol:'В 1 тонне — 1000 кг, поэтому 3 · 1000 = 3000 кг.'},
+    {ask:'Сколько килограммов в 6 центнерах?',ans:600,unit:'кг',sol:'В 1 центнере — 100 кг, поэтому 6 · 100 = 600 кг.'},
+    {ask:'Сколько минут в 4 часах?',ans:240,unit:'мин',sol:'В 1 часе — 60 минут, поэтому 4 · 60 = 240 минут.'},
+    {ask:'Сколько секунд в 7 минутах?',ans:420,unit:'с',sol:'В 1 минуте — 60 секунд, поэтому 7 · 60 = 420 секунд.'},
+    {ask:'Сколько сантиметров в 6 метрах?',ans:600,unit:'см',sol:'В 1 метре — 100 см, поэтому 6 · 100 = 600 см.'},
+    {ask:'Сколько квадратных метров в 4 арах?',ans:400,unit:'м²',sol:'В 1 аре — 100 м², поэтому 4 · 100 = 400 м².'},
+    {ask:'Сколько квадратных метров в 3 гектарах?',ans:30000,unit:'м²',sol:'В 1 гектаре — 10 000 м², поэтому 3 · 10 000 = 30 000 м².'}
+  ]);
+  return mkInput(v.ask,'',v.ans,{unit:v.unit,solution:v.sol});
+}
+function genThermometer(){
+  const temp=rnd(1,9)*10;
+  return mkInput('Какая температура на термометре?',box(thermometerVisual(temp)),temp,{
+    unit:'°C',solution:`Красная жидкость поднялась до отметки ${temp}°.`
+  });
+}
+
+/* ============================================================
+   ЛОГИКА И КОМБИНАТОРИКА
+   ============================================================ */
+function genSequence(){
+  if(Math.random()<.65){
+    const start=rnd(1,15),step=rnd(2,9),seq=[];
+    for(let i=0;i<5;i++)seq.push(start+i*step);
+    return mkInput(`Продолжи последовательность: ${seq.join(', ')}, …`,'',seq[4]+step,{
+      visual:box(sequenceVisual([...seq,'?'])),
+      solution:`Каждое следующее число на ${step} больше предыдущего: ${seq[4]} + ${step} = ${seq[4]+step}.`
+    });
+  }
+  const start=rnd(2,5),seq=[];let v=start;
+  for(let i=0;i<5;i++){seq.push(v);v*=2;}
+  return mkInput(`Продолжи последовательность: ${seq.join(', ')}, …`,'',seq[4]*2,{
+    visual:box(sequenceVisual([...seq,'?'])),
+    solution:`Каждое следующее число в 2 раза больше: ${seq[4]} · 2 = ${seq[4]*2}.`
+  });
+}
+function genMagicSquare(){
+  const base=[[8,1,6],[3,5,7],[4,9,2]];
+  const rot=shuffle([0,1,2,3])[0];
+  let g=base;
+  for(let i=0;i<rot;i++)g=g.map((row,ri)=>row.map((_,ci)=>g[2-ci][ri]));
+  const blank=[rnd(0,2),rnd(0,2)];
+  return mkInput('В магическом квадрате сумма чисел в каждой строке, каждом столбце и по диагоналям равна 15. Найди пропущенное число.',
+    box(magicGridVisual(g,blank)),g[blank[0]][blank[1]],{
+      solution:`Сумма в каждой линии равна 15. Недостающее число — ${g[blank[0]][blank[1]]}.`
+    });
+}
+function genOutfits(){
+  const a=rnd(2,4),b=rnd(2,4);
+  return mkInput(`У Пети ${a} футболки и ${b} пары брюк. Сколько разных комплектов одежды он может составить?`,'',a*b,{
+    solution:`Для каждой футболки можно выбрать любые брюки: ${a} · ${b} = ${a*b} комплектов.`
+  });
+}
+function genDigits(){
+  const digits=pick([3,4]);
+  const arr=Array.from({length:digits},(_,i)=>i+1);
+  const ans=digits*(digits-1);
+  return mkInput(`Сколько двузначных чисел можно составить из цифр ${arr.join(', ')}, если цифры в числе не повторяются?`,'',ans,{
+    solution:`На место десятков можно поставить любую из ${digits} цифр, а на место единиц — любую из оставшихся. Получаем ${digits} · ${digits-1} = ${ans} чисел.`
+  });
+}
+function genThinkNumber(){
+  const x=rnd(3,30),a=rnd(2,9);const kind=pick(['times','add','sub']);
+  if(kind==='times')return mkInput(`Задумали число, увеличили его в ${a} раз и получили ${x*a}. Какое число задумали?`,'',x,{solution:`x · ${a} = ${x*a}, значит x = ${x*a} : ${a} = ${x}.`});
+  if(kind==='add')return mkInput(`Задумали число, прибавили к нему ${a} и получили ${x+a}. Какое число задумали?`,'',x,{solution:`x + ${a} = ${x+a}, значит x = ${x+a} − ${a} = ${x}.`});
+  return mkInput(`Задумали число, вычли из него ${a} и получили ${x-a}. Какое число задумали?`,'',x,{solution:`x − ${a} = ${x-a}, значит x = ${x-a} + ${a} = ${x}.`});
+}
+function genTrueStatement(){
+  const trueOnes=[
+    'Если к числу прибавить ноль, получится то же самое число.',
+    'Если число умножить на единицу, оно не изменится.',
+    'Если число разделить на единицу, получится то же самое число.',
+    'Произведение любого числа и нуля равно нулю.'
+  ];
+  const falseOnes=[
+    'Если число увеличить в 2 раза, значит к нему надо прибавить 2.',
+    'При делении на ноль всегда получается ноль.',
+    'Если число умножить на ноль, получится то же самое число.',
+    'Если число уменьшить на единицу, оно уменьшится в два раза.'
+  ];
+  const correct=pick(trueOnes);
+  const wrong=shuffle(falseOnes).slice(0,3);
+  const options=shuffle([...wrong,correct]);
+  return mkChoice('Выбери верное утверждение.','',options,options.indexOf(correct),
+    `${correct} Это верное утверждение.`);
+}
+
+/* ============================================================
+   МАРШРУТЫ
+   ============================================================ */
+const MODES=[
+  {id:'fractions',title:'Доли и дроби',sub:'Фигуры, сравнение, части числа, проценты, смешанные числа',icon:'🍰',color:'#F06A9A',
+    gens:[genShadedFraction,genCompareFractions,genFractionOfNumber,genNumberByFraction,genMixedConversion,genAddSubFractions,genPercentOfNumber,genPartOfWhole,genPartRatio,genDivideAsFraction]},
+  {id:'numbers',title:'Числа и вычисления',sub:'Многозначные числа, порядок действий, округление',icon:'🔢',color:'#3B82F6',
+    gens:[genAddSubBig,genMultiplyBig,genDivideBig,genOrderOps,genRound,genCompareNumbers,genInequality,genPlaceValue]},
+  {id:'equations',title:'Уравнения',sub:'Найди неизвестное: сложение, вычитание, умножение, деление',icon:'⚖️',color:'#8B5CF6',
+    gens:[genEqAddSub,genEqMul,genEqDiv,genEqParentheses,genEqWord,genEqTwoStep]},
+  {id:'motion',title:'Задачи на движение',sub:'Скорость, время, расстояние, встречи и погоня',icon:'🚴',color:'#10B981',
+    gens:[genMoveSpeed,genMoveDistance,genMoveTime,genMoveMeeting,genMoveOpposite,genMoveCatch]},
+  {id:'geometry',title:'Площадь и объём',sub:'Прямоугольники, треугольники, коробки и фигуры',icon:'🧊',color:'#F59E0B',
+    gens:[genRectArea,genRectPerimeter,genMissingSide,genTriangleArea,genVolumeBox,genGridShape]},
+  {id:'ray',title:'Числовой луч',sub:'Дробные координаты, расстояние и движение по лучу',icon:'📏',color:'#06B6D4',
+    gens:[genRayMark,genRayRead,genRayDistance,genRayMove,genRayStep]},
+  {id:'plane',title:'Координаты на плоскости',sub:'Точки, оси и координатный угол',icon:'🗺️',color:'#14B8A6',
+    gens:[genPlaneRead,genPlaneMark,genPlaneOnAxis,genPlaneChoose,genPlaneAxisName]},
+  {id:'measurements',title:'Шкалы, углы и диаграммы',sub:'Термометр, углы, величины и столбчатые диаграммы',icon:'📊',color:'#D946EF',
+    gens:[genBarChart,genAngleType,genSupplementary,genUnits,genThermometer]},
+  {id:'logic',title:'Логика и комбинаторика',sub:'Закономерности, магические квадраты, способы',icon:'🧩',color:'#EAB308',
+    gens:[genSequence,genMagicSquare,genOutfits,genDigits,genThinkNumber,genTrueStatement]}
+];
+const MIX_MODE={id:'mix',title:'Большое испытание',sub:'8 заданий из разных тем',icon:'🏆',color:'#FF5A7A'};
+const MODE_GROUPS={
+  fractions:['fractions'],
+  numbers:['numbers','equations'],
+  motion:['motion','measurements'],
+  space:['geometry','ray','plane'],
+  logic:['logic']
+};
+
+/* ============================================================
+   СОСТОЯНИЕ И ПРОГРЕСС
+   ============================================================ */
+const KEY='petersen4Winter_v1';
+const baseStore=()=>({bestSets:{},plays:0});
+let store;try{store=JSON.parse(localStorage.getItem(KEY))||baseStore();}catch(e){store=baseStore();}
+if(!store.bestSets)store.bestSets={};
+const saveStore=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+let S={mode:null,tasks:[],idx:0,total:0,correct:0,checked:false,answer:null,selectedChoice:null,selectedTick:null,selectedX:null,selectedY:null,answerNum:'',answerDen:'',answerX:'',answerY:''};
+
+function go(scr){
+  $$('.screen').forEach(el=>el.classList.remove('on'));
+  const el=$('#s-'+scr);
+  if(el)el.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function starsFor(correct,total){
+  if(correct===total)return 3;
+  if(correct/total>=.75)return 2;
+  if(correct/total>=.5)return 1;
+  return 0;
+}
+
+/* ============================================================
+   СБОРКА РАУНДА
+   ============================================================ */
+function buildModeRound(mode){
+  const gens=shuffle(mode.gens.slice()).slice(0,Math.min(5,mode.gens.length));
+  return gens.map(fn=>{
+    const t=fn();
+    t.codeMode=mode.id;t.topic=mode.title;
+    return t;
+  });
+}
+function buildMixRound(){
+  return shuffle(MODES.slice()).slice(0,8).map(mode=>{
+    const t=pick(mode.gens)();
+    t.codeMode=mode.id;t.topic=mode.title;
+    return t;
+  });
+}
+function startRound(modeId){
+  const mode=modeId==='mix'?MIX_MODE:MODES.find(m=>m.id===modeId);
+  if(!mode)return;
+  const tasks=mode.id==='mix'?buildMixRound():buildModeRound(mode);
+  S={mode:mode.id,title:mode.title,tasks,idx:0,total:tasks.length,correct:0,checked:false,answer:null,selectedChoice:null,selectedTick:null,selectedX:null,selectedY:null,answerNum:'',answerDen:'',answerX:'',answerY:''};
+  $('#gameScore').textContent='0';
+  go('game');
+  renderTask();
+}
+
+/* ============================================================
+   ОТРИСОВКА ЗАДАНИЯ
+   ============================================================ */
+const HELP_BY_TYPE={
+  choice:'Выбери один из вариантов.',
+  input:'Впиши ответ в поле.',
+  fraction:'Впиши числитель и знаменатель.',
+  coords:'Впиши координаты точки.',
+  ray:'Нажми на нужное деление луча.',
+  grid:'Нажми на нужную точку на плоскости.'
+};
+function answerMarkup(t){
+  if(t.type==='choice'){
+    return `<div class="choice-grid">${t.options.map((o,i)=>`<button type="button" class="choice-btn" data-choice="${i}">${o}</button>`).join('')}</div>`;
+  }
+  if(t.type==='input'){
+    return `<div class="answer-input-line"><input id="answerInput" class="num-input" inputmode="decimal" autocomplete="off" placeholder="?">${t.unit?`<span class="unit-label">${t.unit}</span>`:''}</div>`;
+  }
+  if(t.type==='fraction'){
+    return `<div class="fraction-entry"><input id="fracNum" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Числитель"><span class="fbar"></span><input id="fracDen" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Знаменатель"></div>`;
+  }
+  if(t.type==='coords'){
+    return `<div class="coords-entry"><span class="paren">(</span><input id="coordX" class="num-input" inputmode="numeric" autocomplete="off" placeholder="x" aria-label="Координата x"><span class="semicolon">;</span><input id="coordY" class="num-input" inputmode="numeric" autocomplete="off" placeholder="y" aria-label="Координата y"><span class="paren">)</span></div>`;
+  }
+  if(t.type==='ray')return `<div class="answer-note empty" id="selectionNote">Нажми на деление луча.</div>`;
+  if(t.type==='grid')return `<div class="answer-note empty" id="selectionNote">Нажми на точку координатной плоскости.</div>`;
+  return '';
+}
+function renderTask(){
+  const t=S.tasks[S.idx];
+  S.checked=false;S.answer=null;S.selectedChoice=null;S.selectedTick=null;S.selectedX=null;S.selectedY=null;S.answerNum='';S.answerDen='';S.answerX='';S.answerY='';
+  $('#taskKicker').textContent=`Задание ${S.idx+1} из ${S.total}`;
+  $('#taskTopic').textContent=t.topic||S.title||'';
+  $('#taskPrompt').innerHTML=t.prompt;
+  $('#taskVisual').innerHTML=t.visual||'';
+  $('#answerArea').innerHTML=answerMarkup(t);
+  $('#taskHelp').textContent=HELP_BY_TYPE[t.type]||'Выполни задание.';
+  $('#gameBar').style.width=(S.idx/S.total*100)+'%';
+  $('#gameCount').textContent=`${S.idx+1} / ${S.total}`;
+  $('#gameScore').textContent=S.correct;
+  $('#feedback').hidden=true;
+  $('#nextRow').hidden=true;
+  $('#checkBtn').hidden=false;
+  $('#resetTaskBtn').hidden=false;
+  $('#checkBtn').disabled=true;
+  $('#nextBtn').textContent=S.idx===S.total-1?'Показать результат →':'Дальше →';
+}
+function isReady(){
+  const t=S.tasks[S.idx];if(!t||S.checked)return false;
+  if(t.type==='choice')return S.selectedChoice!==null;
+  if(t.type==='input')return String(S.answer??'').trim()!=='';
+  if(t.type==='fraction')return String(S.answerNum??'').trim()!==''&&String(S.answerDen??'').trim()!=='';
+  if(t.type==='coords')return String(S.answerX??'').trim()!==''&&String(S.answerY??'').trim()!=='';
+  if(t.type==='ray')return S.selectedTick!==null;
+  if(t.type==='grid')return S.selectedX!==null&&S.selectedY!==null;
+  return false;
+}
+function refreshCheck(){$('#checkBtn').disabled=S.checked||!isReady();}
+function numValue(v){return Number(String(v).replace(',','.').replace(/\s/g,'').replace('−','-'));}
+
+/* ============================================================
+   ПРОВЕРКА
+   ============================================================ */
+function checkAnswer(){
+  if(S.checked)return;
+  const t=S.tasks[S.idx];let ok=false;
+  if(t.type==='choice'){
+    ok=S.selectedChoice===t.correct;
+    $$('.choice-btn',$('#answerArea')).forEach((b,i)=>{
+      b.disabled=true;
+      if(i===t.correct)b.classList.add('correct');
+      if(i===S.selectedChoice&&!ok)b.classList.add('wrong');
+    });
+  }else if(t.type==='input'){
+    ok=Math.abs(numValue(S.answer)-t.correct)<1e-9;
+    const inp=$('#answerInput');if(inp){inp.disabled=true;inp.classList.add(ok?'correct':'wrong');}
+  }else if(t.type==='fraction'){
+    const a=numValue(S.answerNum),b=numValue(S.answerDen);
+    ok=b!==0&&Math.abs(a*t.correctDen-b*t.correctNum)<1e-9;
+    const n=$('#fracNum'),d=$('#fracDen');
+    if(n){n.disabled=true;n.classList.add(ok?'correct':'wrong');}
+    if(d){d.disabled=true;d.classList.add(ok?'correct':'wrong');}
+  }else if(t.type==='coords'){
+    ok=Math.abs(numValue(S.answerX)-t.correctX)<1e-9&&Math.abs(numValue(S.answerY)-t.correctY)<1e-9;
+    const x=$('#coordX'),y=$('#coordY');if(x){x.disabled=true;x.classList.add(ok?'correct':'wrong');}if(y){y.disabled=true;y.classList.add(ok?'correct':'wrong');}
+  }else if(t.type==='ray'){
+    ok=S.selectedTick===t.correctTick;
+  }else if(t.type==='grid'){
+    ok=S.selectedX===t.correctX&&S.selectedY===t.correctY;
+  }
+  if(ok)S.correct++;
+  S.checked=true;
+  $('#gameScore').textContent=S.correct;
+  if(t.type==='ray'){
+    const correctBtn=$(`#taskVisual button.ray-tick[data-tick="${t.correctTick}"]`);
+    if(correctBtn)correctBtn.classList.add('correct-target');
+  }
+  if(t.type==='grid'){
+    const correctHit=$(`#taskVisual .plane-hit[data-gx="${t.correctX}"][data-gy="${t.correctY}"]`);
+    if(correctHit)correctHit.classList.add('correct-target');
+  }
+  const ans=t.answerHTML+(t.unit?' '+t.unit:'');
+  const fb=$('#feedback');
+  fb.hidden=false;fb.className='feedback '+(ok?'ok':'no');
+  fb.innerHTML=`<div class="av">${ok?'⛄':'❄️'}</div><div><h4>${ok?'Верно!':'Почти!'}</h4><p>${ok?(t.solution||'Ответ верный.'):`Правильный ответ: <b>${ans}</b>. ${t.solution||''}`}</p></div>`;
+  $('#checkBtn').hidden=true;$('#resetTaskBtn').hidden=true;$('#nextRow').hidden=false;
+  $('#nextBtn').textContent=S.idx===S.total-1?'Показать результат →':'Дальше →';
+  if(ok)sndOk();else sndNo();
+  refreshCheck();
+}
+function nextStep(){
+  if(!S.checked)return;
+  if(S.idx<S.total-1){S.idx++;renderTask();}
+  else finishRound();
+}
+function finishRound(){
+  const stars=starsFor(S.correct,S.total);
+  const key=S.mode;
+  store.bestSets[key]=Math.max(store.bestSets[key]||0,stars);
+  store.plays=(store.plays||0)+1;saveStore();
+  $('#resMascot').textContent=stars===3?'⛄':stars===2?'☃️':'❄️';
+  $('#resStars').innerHTML=starsHTML(stars);
+  $('#resTitle').textContent=stars===3?'Отлично!':stars===2?'Хорошая работа!':stars===1?'Неплохо!':'Есть над чем поработать';
+  $('#resScore').textContent=`Правильно: ${S.correct} из ${S.total}`;
+  $('#resMsg').textContent=stars===3?'Ты справился со всеми заданиями!':stars===2?'Почти всё получилось — попробуй ещё раз.':stars===1?'Потренируйся и попробуй снова.':'Не сдавайся! Повтори тему и попробуй ещё раз.';
+  go('result');
+  if(stars>=2)sndOk();
+}
+
+/* ============================================================
+   ГЛАВНАЯ, МАСКОТ И ПРОГРЕСС
+   ============================================================ */
+function clipDone(key){
+  const list=MODE_GROUPS[key]||[];
+  return list.some(id=>(store.bestSets[id]||0)>0);
+}
+function updateMascot(){
+  let done=0;
+  Object.keys(MODE_GROUPS).forEach(k=>{
+    const d=clipDone(k);
+    if(d)done++;
+    document.querySelectorAll(`.clip-item[data-clip="${k}"]`).forEach(el=>el.classList.toggle('done',d));
+  });
+  const all=Object.keys(MODE_GROUPS).length;
+  const anyStars=Object.values(store.bestSets||{}).some(v=>v>0);
+  const speech=!anyStars
+    ?'Привет! Я Снеговик-математик. Выбирай маршрут и собирай звёзды!'
+    :done===all
+      ?'Ты открыл все группы заданий! Попробуй большое испытание и собери три звезды.'
+      :'Отличный ход! Продолжаем тренировку.';
+  const sp=$('#speechText');if(sp)sp.textContent=speech;
+}
+function renderHome(){
+  const b=store.bestSets||{};
+  $('#modeCards').innerHTML=MODES.map(m=>`<div class="chapter-card mode-card" style="--c:${m.color}" data-mode="${m.id}" role="button" tabindex="0">
+    <div class="ico">${m.icon}</div>
+    <div><h4>${m.title}</h4><p>${m.sub}</p></div>
+    <div class="seen">${starsMini(b[m.id]||0)}</div>
+  </div>`).join('');
+  $('#mixStars').innerHTML=starsMini(b.mix||0);
+  updateMascot();
+}
+
+/* ============================================================
+   СОБЫТИЯ
+   ============================================================ */
+$('#answerArea').addEventListener('click',e=>{
+  if(S.checked)return;
+  const b=e.target.closest('.choice-btn');if(!b)return;
+  S.selectedChoice=Number(b.dataset.choice);
+  $$('.choice-btn',$('#answerArea')).forEach(x=>x.classList.toggle('selected',x===b));
+  refreshCheck();sndClick();
+});
+$('#answerArea').addEventListener('input',e=>{
+  if(S.checked)return;
+  const id=e.target.id;
+  if(id==='answerInput')S.answer=e.target.value;
+  else if(id==='fracNum')S.answerNum=e.target.value;
+  else if(id==='fracDen')S.answerDen=e.target.value;
+  else if(id==='coordX')S.answerX=e.target.value;
+  else if(id==='coordY')S.answerY=e.target.value;
+  refreshCheck();
+});
+$('#answerArea').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!$('#checkBtn').disabled){e.preventDefault();checkAnswer();}
+});
+$('#taskVisual').addEventListener('click',e=>{
+  if(S.checked)return;
+  const tick=e.target.closest('button.ray-tick');
+  if(tick){
+    S.selectedTick=Number(tick.dataset.tick);
+    $$('#taskVisual button.ray-tick').forEach(x=>x.classList.toggle('active',x===tick));
+    const note=$('#selectionNote');if(note){note.classList.remove('empty');note.innerHTML=`Выбрано: ${fracDisplay(S.selectedTick,S.tasks[S.idx].ticks)}`;}
+    refreshCheck();sndClick();return;
+  }
+  const hit=e.target.closest('.plane-hit');
+  if(hit){
+    S.selectedX=Number(hit.dataset.gx);S.selectedY=Number(hit.dataset.gy);
+    $$('#taskVisual .plane-hit').forEach(x=>x.classList.toggle('active',x===hit));
+    const note=$('#selectionNote');if(note){note.classList.remove('empty');note.innerHTML=`Выбрано: (${S.selectedX}; ${S.selectedY})`;}
+    refreshCheck();sndClick();
+  }
+});
+$('#checkBtn').onclick=()=>{sndClick();checkAnswer();};
+$('#nextBtn').onclick=()=>{sndClick();nextStep();};
+$('#resetTaskBtn').onclick=()=>{if(S.checked)return;sndClick();renderTask();};
+$('#gameBack').onclick=()=>{sndClick();renderHome();go('home');};
+$('#modeCards').addEventListener('click',e=>{
+  const c=e.target.closest('[data-mode]');if(!c)return;
+  sndClick();startRound(c.dataset.mode);
+});
+$('#modeCards').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const c=e.target.closest('[data-mode]');if(!c)return;
+  e.preventDefault();sndClick();startRound(c.dataset.mode);
+});
+$('#mixStartBtn').onclick=()=>{sndClick();startRound('mix');};
+$('#randomBtn').onclick=()=>{sndClick();startRound(pick(MODES).id);};
+$('#resetBtn').onclick=()=>{
+  if(confirm('Сбросить весь прогресс? Звёзды и лучшие результаты обнулятся.')){
+    store=baseStore();saveStore();renderHome();
+  }
+};
+$('#againBtn').onclick=()=>{sndClick();startRound(S.mode||'fractions');};
+$('#otherBtn').onclick=()=>{sndClick();renderHome();go('home');};
+$('#homeBtn').onclick=()=>{sndClick();renderHome();go('home');};
+$$('[data-go="home"]').forEach(b=>b.addEventListener('click',()=>{sndClick();renderHome();go('home');}));
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;$('#soundBtn').textContent=soundOn?'🔊':'🔇';if(soundOn)sndClick();};
+$('#soundBtn').textContent=soundOn?'🔊':'🔇';
+
+/* ---------- помощь, полный экран ---------- */
+const helpModal=$('#helpModal');
+function closeHelp(){if(helpModal)helpModal.hidden=true;document.body.classList.remove('modal-open');}
+if($('#helpBtn'))$('#helpBtn').onclick=()=>{sndClick();helpModal.hidden=false;document.body.classList.add('modal-open');};
+if($('#helpClose'))$('#helpClose').onclick=closeHelp;
+if($('#helpOk'))$('#helpOk').onclick=closeHelp;
+if(helpModal)helpModal.addEventListener('click',e=>{if(e.target===helpModal)closeHelp();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&helpModal&&!helpModal.hidden)closeHelp();});
+if($('#fullscreenBtn'))$('#fullscreenBtn').onclick=()=>{
+  try{
+    const p=!document.fullscreenElement?document.documentElement.requestFullscreen?.():document.exitFullscreen?.();
+    if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+};
+document.addEventListener('fullscreenchange',()=>{
+  const b=$('#fullscreenBtn');if(b)b.textContent=document.fullscreenElement?'⤢':'⛶';
+});
+
+/* ---------- снег ---------- */
+const snowCanvas=$('#snow'),sctx=snowCanvas.getContext('2d');
+let snowFlakes=[];
+function resizeSnow(){
+  snowCanvas.width=innerWidth;snowCanvas.height=innerHeight;
+  const count=Math.min(130,Math.max(45,Math.floor(innerWidth/13)));
+  snowFlakes=Array.from({length:count},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:.8+Math.random()*2.1,sp:.22+Math.random()*.65,
+    ph:Math.random()*Math.PI*2,dr:.25+Math.random()*.7,op:.35+Math.random()*.45
+  }));
+}
+function drawSnow(){
+  sctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const f of snowFlakes){
+    f.y+=f.sp;f.x+=Math.sin(f.y*.009+f.ph)*f.dr*.6;
+    if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}
+    if(f.x<-10)f.x=innerWidth+8;if(f.x>innerWidth+10)f.x=-8;
+    sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,Math.PI*2);sctx.fillStyle='rgba(255,255,255,'+f.op+')';sctx.fill();
+  }
+  requestAnimationFrame(drawSnow);
+}
+addEventListener('resize',resizeSnow);resizeSnow();drawSnow();
+
+/* ---------- старт ---------- */
+renderHome();
+go('home');
+(function deepLink(){
+  const mode=new URLSearchParams(location.search).get('mode');
+  if(mode==='mix'||MODES.some(m=>m.id===mode))startRound(mode);
+})();
+
+</script>
+</body>
+</html>
